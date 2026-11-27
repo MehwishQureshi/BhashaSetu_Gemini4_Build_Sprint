@@ -1,0 +1,448 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Phase 3: Reusable Hardened Global Primitives
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email_verified == true && request.auth.token.email == 'devstar3837@gcplab.me') ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidLanguage(lang) {
+      return lang is string && lang.size() == 2 && (lang == 'en' || lang == 'hi' || lang == 'kn');
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidStringList(arr, maxItems) {
+      return arr is list && arr.size() <= maxItems && (arr.size() == 0 || arr[0] is string);
+    }
+
+    function parentUserExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // -------------------------------------------------------------------------
+    // Pillar 2: Entity Validation Blueprints (Anti-Update-Gap)
+    // -------------------------------------------------------------------------
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'preferredLanguage',
+          'isGuest',
+          'highContrast',
+          'largeText',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'preferredLanguage',
+          'state',
+          'district',
+          'isGuest',
+          'highContrast',
+          'largeText',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        isValidString(data.displayName, 1, 120) &&
+        isValidOptionalString(data, 'email', 254) &&
+        isValidLanguage(data.preferredLanguage) &&
+        isValidOptionalString(data, 'state', 64) &&
+        isValidOptionalString(data, 'district', 80) &&
+        data.isGuest is bool &&
+        data.highContrast is bool &&
+        data.largeText is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidScheme(data, schemeId) {
+      return data.keys().hasAll([
+          'id',
+          'name',
+          'category',
+          'level',
+          'state',
+          'ministryOrDepartment',
+          'shortBenefit',
+          'officialSourceUrl',
+          'officialApplicationUrl',
+          'lastVerifiedDate',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'name',
+          'category',
+          'level',
+          'state',
+          'ministryOrDepartment',
+          'shortBenefit',
+          'officialSourceUrl',
+          'officialApplicationUrl',
+          'lastVerifiedDate',
+          'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == schemeId &&
+        isValidString(data.name, 2, 200) &&
+        isValidString(data.category, 2, 80) &&
+        (data.level == 'central' || data.level == 'state' || data.level == 'joint') &&
+        isValidString(data.state, 2, 64) &&
+        isValidString(data.ministryOrDepartment, 2, 180) &&
+        isValidString(data.shortBenefit, 2, 300) &&
+        isValidString(data.officialSourceUrl, 8, 500) &&
+        isValidString(data.officialApplicationUrl, 8, 500) &&
+        isValidString(data.lastVerifiedDate, 8, 32) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBookmark(data, userId, bookmarkId) {
+      return data.keys().hasAll(['userId', 'schemeId', 'schemeName', 'category', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'schemeId', 'schemeName', 'category', 'createdAt']) &&
+        isValidId(data.userId) &&
+        data.userId == userId &&
+        data.userId == request.auth.uid &&
+        isValidId(data.schemeId) &&
+        data.schemeId == bookmarkId &&
+        isValidString(data.schemeName, 1, 200) &&
+        isValidString(data.category, 1, 80) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidConversation(data, userId) {
+      return data.keys().hasAll(['userId', 'title', 'language', 'messageCount', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['userId', 'title', 'language', 'messageCount', 'createdAt', 'updatedAt']) &&
+        isValidId(data.userId) &&
+        data.userId == userId &&
+        data.userId == request.auth.uid &&
+        isValidString(data.title, 1, 160) &&
+        isValidLanguage(data.language) &&
+        data.messageCount is int &&
+        data.messageCount >= 0 &&
+        data.messageCount <= 500 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessage(data, userId, conversationId) {
+      return data.keys().hasAll(['userId', 'conversationId', 'role', 'content', 'language', 'createdAt']) &&
+        data.keys().hasOnly([
+          'userId',
+          'conversationId',
+          'role',
+          'content',
+          'language',
+          'matchedSchemeIds',
+          'followUpQuestions',
+          'createdAt'
+        ]) &&
+        isValidId(data.userId) &&
+        data.userId == userId &&
+        data.userId == request.auth.uid &&
+        isValidId(data.conversationId) &&
+        data.conversationId == conversationId &&
+        (data.role == 'user' || data.role == 'assistant') &&
+        isValidString(data.content, 1, 8000) &&
+        isValidLanguage(data.language) &&
+        (!('matchedSchemeIds' in data) || isValidStringList(data.matchedSchemeIds, 10)) &&
+        (!('followUpQuestions' in data) || isValidStringList(data.followUpQuestions, 6)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidDocumentRecord(data, userId) {
+      return data.keys().hasAll([
+          'userId',
+          'fileName',
+          'mimeType',
+          'fileSizeBytes',
+          'language',
+          'documentType',
+          'summary',
+          'importantInformation',
+          'datesAndDeadlines',
+          'eligibilityRequirements',
+          'requiredDocuments',
+          'instructions',
+          'actionableNextSteps',
+          'notFoundInDocument',
+          'plainLanguageExplanation',
+          'authenticityNotice',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId',
+          'fileName',
+          'mimeType',
+          'fileSizeBytes',
+          'storagePath',
+          'language',
+          'documentType',
+          'summary',
+          'importantInformation',
+          'datesAndDeadlines',
+          'eligibilityRequirements',
+          'requiredDocuments',
+          'instructions',
+          'actionableNextSteps',
+          'notFoundInDocument',
+          'plainLanguageExplanation',
+          'authenticityNotice',
+          'createdAt'
+        ]) &&
+        isValidId(data.userId) &&
+        data.userId == userId &&
+        data.userId == request.auth.uid &&
+        isValidString(data.fileName, 1, 200) &&
+        (data.mimeType == 'application/pdf' || data.mimeType == 'image/jpeg' || data.mimeType == 'image/png') &&
+        data.fileSizeBytes is int &&
+        data.fileSizeBytes > 0 &&
+        data.fileSizeBytes <= 10485760 &&
+        isValidOptionalString(data, 'storagePath', 500) &&
+        isValidLanguage(data.language) &&
+        isValidString(data.documentType, 1, 120) &&
+        isValidString(data.summary, 1, 4000) &&
+        isValidStringList(data.importantInformation, 25) &&
+        isValidStringList(data.datesAndDeadlines, 20) &&
+        isValidStringList(data.eligibilityRequirements, 20) &&
+        isValidStringList(data.requiredDocuments, 20) &&
+        isValidStringList(data.instructions, 20) &&
+        isValidStringList(data.actionableNextSteps, 20) &&
+        isValidStringList(data.notFoundInDocument, 20) &&
+        isValidString(data.plainLanguageExplanation, 0, 4000) &&
+        isValidString(data.authenticityNotice, 1, 600) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidEligibilityAssessment(data, userId) {
+      return data.keys().hasAll([
+          'userId',
+          'state',
+          'ageBracket',
+          'occupation',
+          'incomeBracket',
+          'socialCategories',
+          'language',
+          'potentiallyEligibleIds',
+          'moreInfoIds',
+          'likelyIneligibleIds',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId',
+          'state',
+          'district',
+          'ageBracket',
+          'occupation',
+          'incomeBracket',
+          'socialCategories',
+          'language',
+          'potentiallyEligibleIds',
+          'moreInfoIds',
+          'likelyIneligibleIds',
+          'aiExplanation',
+          'createdAt'
+        ]) &&
+        isValidId(data.userId) &&
+        data.userId == userId &&
+        data.userId == request.auth.uid &&
+        isValidString(data.state, 2, 64) &&
+        isValidOptionalString(data, 'district', 80) &&
+        isValidString(data.ageBracket, 2, 32) &&
+        isValidString(data.occupation, 2, 64) &&
+        isValidString(data.incomeBracket, 2, 64) &&
+        isValidStringList(data.socialCategories, 10) &&
+        isValidLanguage(data.language) &&
+        isValidStringList(data.potentiallyEligibleIds, 50) &&
+        isValidStringList(data.moreInfoIds, 50) &&
+        isValidStringList(data.likelyIneligibleIds, 50) &&
+        isValidOptionalString(data, 'aiExplanation', 4000) &&
+        data.createdAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+
+    // Startup connectivity check document (read-only)
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Admin registry (read-only for self, no client writes)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isOwner(adminId);
+      allow list, write: if false;
+    }
+
+    // Public read-only Verified Government Schemes Catalog
+    match /schemes/{schemeId} {
+      allow get: if isValidId(schemeId);
+      allow list: if true;
+      allow create: if isAdmin() &&
+        isValidId(schemeId) &&
+        isValidScheme(incoming(), schemeId) &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(schemeId) &&
+        isValidScheme(incoming(), schemeId) &&
+        incoming().id == existing().id &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(schemeId);
+    }
+
+    // Private User Profile & Subcollections (Strict PII Isolation)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'email',
+            'preferredLanguage',
+            'state',
+            'district',
+            'isGuest',
+            'highContrast',
+            'largeText',
+            'updatedAt'
+          ])
+        );
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // User Bookmarks
+      match /bookmarks/{bookmarkId} {
+        allow get: if isValidId(userId) && isValidId(bookmarkId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isValidId(userId) &&
+          isValidId(bookmarkId) &&
+          isOwner(userId) &&
+          isValidBookmark(incoming(), userId, bookmarkId) &&
+          incoming().createdAt == request.time &&
+          parentUserExists(userId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(bookmarkId) && isOwner(userId);
+      }
+
+      // User Conversations
+      match /conversations/{conversationId} {
+        allow get: if isValidId(userId) && isValidId(conversationId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isValidId(userId) &&
+          isValidId(conversationId) &&
+          isOwner(userId) &&
+          isValidConversation(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          parentUserExists(userId);
+        allow update: if isValidId(userId) &&
+          isValidId(conversationId) &&
+          isOwner(userId) &&
+          isValidConversation(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'language', 'messageCount', 'updatedAt'])
+          );
+        allow delete: if isValidId(userId) && isValidId(conversationId) && isOwner(userId);
+
+        // Messages inside a Conversation (Nested Master Gate)
+        match /messages/{messageId} {
+          allow get: if isValidId(userId) && isValidId(conversationId) && isValidId(messageId) && isOwner(userId);
+          allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+          allow create: if isValidId(userId) &&
+            isValidId(conversationId) &&
+            isValidId(messageId) &&
+            isOwner(userId) &&
+            isValidChatMessage(incoming(), userId, conversationId) &&
+            incoming().createdAt == request.time &&
+            exists(/databases/$(database)/documents/users/$(userId)/conversations/$(conversationId));
+          allow update: if false;
+          allow delete: if isValidId(userId) && isValidId(conversationId) && isValidId(messageId) && isOwner(userId);
+        }
+      }
+
+      // User Uploaded Documents & Structured AI Analysis
+      match /documents/{documentId} {
+        allow get: if isValidId(userId) && isValidId(documentId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isValidId(userId) &&
+          isValidId(documentId) &&
+          isOwner(userId) &&
+          isValidDocumentRecord(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          parentUserExists(userId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(documentId) && isOwner(userId);
+      }
+
+      // User Eligibility Assessments
+      match /eligibilityAssessments/{assessmentId} {
+        allow get: if isValidId(userId) && isValidId(assessmentId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isValidId(userId) &&
+          isValidId(assessmentId) &&
+          isOwner(userId) &&
+          isValidEligibilityAssessment(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          parentUserExists(userId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(assessmentId) && isOwner(userId);
+      }
+    }
+  }
+}

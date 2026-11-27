@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-surface": "#111c2d",
+          "surface-container-lowest": "#ffffff",
+          "primary-container": "#008378",
+          "inverse-primary": "#6bd8cb",
+          "surface-variant": "#d8e3fb",
+          "on-secondary-fixed-variant": "#3f465c",
+          "on-tertiary": "#ffffff",
+          "surface-tint": "#006a61",
+          "inverse-surface": "#263143",
+          "on-tertiary-fixed-variant": "#7f2b00",
+          "on-primary": "#ffffff",
+          "on-tertiary-container": "#fffbff",
+          "error-container": "#ffdad6",
+          "primary": "#00685f",
+          "inverse-on-surface": "#ecf1ff",
+          "secondary-fixed": "#dae2fd",
+          "on-tertiary-fixed": "#370e00",
+          "tertiary": "#a33900",
+          "secondary": "#565e74",
+          "secondary-fixed-dim": "#bec6e0",
+          "on-error": "#ffffff",
+          "on-background": "#111c2d",
+          "error": "#ba1a1a",
+          "primary-fixed": "#89f5e7",
+          "surface-bright": "#f9f9ff",
+          "outline-variant": "#bcc9c6",
+          "on-primary-fixed": "#00201d",
+          "surface": "#f9f9ff",
+          "surface-container": "#e7eeff",
+          "secondary-container": "#dae2fd",
+          "primary-fixed-dim": "#6bd8cb",
+          "on-primary-container": "#f4fffc",
+          "on-primary-fixed-variant": "#005049",
+          "background": "#f9f9ff",
+          "on-secondary": "#ffffff",
+          "surface-container-highest": "#d8e3fb",
+          "on-secondary-fixed": "#131b2e",
+          "on-secondary-container": "#5c647a",
+          "outline": "#6d7a77",
+          "surface-dim": "#cfdaf2",
+          "surface-container-low": "#f0f3ff",
+          "surface-container-high": "#dee8ff",
+          "on-error-container": "#93000a",
+          "tertiary-fixed": "#ffdbce",
+          "tertiary-container": "#cc4900",
+          "tertiary-fixed-dim": "#ffb599",
+          "on-surface-variant": "#3d4947"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-md": "1rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2.5rem",
+          "margin-lg": "3rem",
+          "space-xs": "0.25rem",
+          "space-lg": "1.5rem",
+          "margin": "1.5rem",
+          "gutter": "1.5rem",
+          "margin-sm": "1rem",
+          "gutter-sm": "1rem",
+          "gutter-lg": "2rem"
+        },
+        "fontFamily": {
+          "label-lg": ["Inter"],
+          "title-md": ["Inter"],
+          "label-md": ["Inter"],
+          "body-sm": ["Inter"],
+          "headline-lg-mobile": ["Noto Sans"],
+          "body-lg": ["Inter"],
+          "display-lg-mobile": ["Noto Sans"],
+          "headline-md": ["Noto Sans"],
+          "label-sm": ["Inter"],
+          "headline-lg": ["Noto Sans"],
+          "display-lg": ["Noto Sans"],
+          "headline-sm": ["Noto Sans"],
+          "body-md": ["Inter"]
+        },
+        "fontSize": {
+          "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "title-md": ["18px", {"lineHeight": "26px", "fontWeight": "600"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+          "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "headline-lg-mobile": ["26px", {"lineHeight": "34px", "letterSpacing": "0em", "fontWeight": "600"}],
+          "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+          "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+          "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+          "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600"}],
+          "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+          "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+        }
+      }
+    }
+  };</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col justify-between"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><img alt="BhashaSetu Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrD0M4-YP7jz1ntXgLDeIyDDMZw3aPQutvIhoHlbUgH32uhrPFqIbugGWuOt7QPTjETakOXGyFAWZeHiZLOdEiXO6h9t-Myzoo4uz5hPgleDxVY7ilW5k9B1nFwMO1SFJIFtVUnuZJ56XIlu5pjKXP3ml8jdVGZ69-YbgbRkBj47dMDWsQqC1OvWy870zRiAFxLAmVlSiSRtNaEGDc_XzzbllXsUbmHPnzhNaLxANNs"/><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-title-md text-title-md text-primary">BhashaSetu</span><span class="px-space-xs py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase tracking-wider">Gov.in</span></div><span class="hidden sm:inline-block font-label-sm text-label-sm text-on-surface-variant">Your language. Your rights. Your access.</span></div></div><nav class="hidden xl:flex items-center gap-space-xs p-space-xs bg-surface-container-low rounded-xl" data-active-classes="bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-lg shadow-sm"><a class="px-space-md py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-lg transition-colors" data-path="home" href="#">Home</a><a class="px-space-md py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-lg transition-colors" data-path="explore-schemes" href="#">Explore Schemes</a><a class="px-space-md py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-lg transition-colors" data-path="document-analyser" href="#">Document Analyser</a><a aria-current="page" class="px-space-md py-space-xs transition-colors bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-lg shadow-sm" data-path="eligibility-checker" href="#">Eligibility Checker</a><a class="px-space-md py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-lg transition-colors" data-path="my-documents" href="#">My Documents</a></nav><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center bg-surface-container-lowest rounded-full p-space-xs shadow-[0_1px_3px_rgba(15,23,42,0.04)]"><button class="px-space-sm py-1 rounded-full font-label-sm text-label-sm bg-primary text-on-primary transition-colors" type="button">English</button><button class="px-space-sm py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button">हिंदी</button><button class="px-space-sm py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button">ಕನ್ನಡ</button></div><div class="hidden lg:flex items-center gap-space-xs px-space-xs py-1 rounded-lg bg-surface-container-low"><button class="px-space-xs py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Standard text size" type="button">A</button><button class="px-space-xs py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Larger text size" type="button">A+</button><div class="w-px h-3 bg-outline-variant"></div><button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors flex items-center justify-center" title="Contrast Mode" type="button"><span class="material-symbols-outlined text-[16px]">contrast</span></button></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="relative flex items-center justify-center"><button class="p-2 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-full transition-colors" type="button"><span class="material-symbols-outlined">notifications</span></button><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-tertiary"></span></div><div class="flex items-center gap-space-xs pl-space-xs"><div class="relative"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKHYhkaleB2hVVsK-mmfvAi0XKUtS4GvqkvItj2KJ6OXoupHDbaiYB9j4KCd0QROHUG96ZJYEJ24uws7m4xQOx3s6Dq8N8CFG2zRXd1t7QPlrEJLs6QRbzX-Fpk6LqNqHkXNhJRajEkjIzQ8R3DH98_pyOkdbcnICTO3mzFXDbR3KKdFgjPuFnzRw1WQhs3ATp6Y6gwxXN3rWuIkD_HqCZh7_DJO8MCIwqLDFbeRs"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-primary-container"></span></div><div class="hidden sm:flex flex-col text-left"><span class="font-label-sm text-label-sm text-on-surface leading-tight">Citizen Portal</span><span class="font-label-sm text-label-sm text-primary leading-tight font-medium">Verified Guest</span></div></div></div></div></div></header><main class="w-full pt-20 bg-surface flex-1 max-w-7xl mx-auto px-margin"><div class="flex flex-col w-full pb-space-xl">
+<!-- Dynamic Ambient Glow Layer -->
+<div class="relative w-full overflow-hidden rounded-3xl bg-surface-container-lowest p-space-md md:p-space-xl shadow-sm mb-space-lg">
+<div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-primary-fixed/20 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-tertiary-fixed/30 blur-3xl pointer-events-none"></div>
+<!-- Stepper Top Bar & Headline -->
+<div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-space-md pb-space-lg">
+<div class="flex flex-col gap-space-xs max-w-2xl">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase tracking-wide">
+<span class="material-symbols-outlined text-[14px]">psychology_alt</span> AI Rule Engine v4.2
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-container"></span> Live Statutory DB
+          </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Civic Eligibility Evaluation <span class="text-primary font-headline-md text-headline-md block sm:inline font-normal">• अपनी पात्रता जांचें</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Answer 5 simple questions to see every Central and State scheme you qualify for. No Aadhaar OTP required for preview.
+        </p>
+</div>
+<!-- Quick Trust Metric Badge -->
+<div class="flex items-center gap-space-md p-space-sm rounded-2xl bg-surface-container-low self-start md:self-auto">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm">
+<span class="material-symbols-outlined text-2xl">verified</span>
+</div>
+<div class="flex flex-col pr-space-xs">
+<span class="font-label-md text-label-md text-on-surface">99.4% Match Accuracy</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Aligned with 2024 Gazette Criteria</span>
+</div>
+</div>
+</div>
+<!-- 4-Step Visual Stepper -->
+<div class="relative z-10 pt-space-md">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-sm">
+<!-- Step 1: Citizen Profile -->
+<div class="flex flex-col gap-space-xs p-space-sm rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary font-bold">Step 01</span>
+<span class="w-5 h-5 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">Citizen Profile</span>
+<span class="font-label-sm text-label-sm text-primary">Completed (Basic Info)</span>
+</div>
+<!-- Step 2: Location & Residence -->
+<div class="flex flex-col gap-space-xs p-space-sm rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary font-bold">Step 02</span>
+<span class="w-5 h-5 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">Location & Residence</span>
+<span class="font-label-sm text-label-sm text-primary">Completed (Karnataka)</span>
+</div>
+<!-- Step 3: Occupation & Income (Active) -->
+<div class="flex flex-col gap-space-xs p-space-sm rounded-xl bg-primary text-on-primary shadow-md relative overflow-hidden">
+<div class="absolute -right-3 -bottom-3 opacity-10">
+<span class="material-symbols-outlined text-6xl">agriculture</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-wider font-bold">Step 03 • In Progress</span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed animate-ping"></span>
+</div>
+<span class="font-title-md text-title-md text-on-primary font-bold">Occupation & Income</span>
+<span class="font-label-sm text-label-sm text-primary-fixed-dim">Currently answering 5 inputs</span>
+</div>
+<!-- Step 4: Matched Opportunities -->
+<div class="flex flex-col gap-space-xs p-space-sm rounded-xl bg-surface-container-low opacity-75">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">Step 04</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">hourglass_empty</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">Matched Grants</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Live evaluation below</span>
+</div>
+</div>
+<!-- Continuous Progress Line -->
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-space-md overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-500 ease-out" style="width: 75%;"></div>
+</div>
+</div>
+</div>
+<!-- Main Split Layout (Form Questionnaire + Live Eligibility Feed) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT / CENTER COLUMN: Questionnaire Form (7 Cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<div class="bg-surface-container-lowest rounded-3xl p-space-md md:p-space-xl shadow-sm">
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="p-2 rounded-xl bg-primary-fixed text-on-primary-fixed">
+<span class="material-symbols-outlined text-xl">fact_check</span>
+</span>
+<span class="font-title-md text-title-md text-on-surface">Socio-Economic Evaluation Form</span>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">Auto-Saving</span>
+</div>
+<form class="flex flex-col gap-space-lg pt-space-xs" onsubmit="event.preventDefault();">
+<!-- Q1: State of Residence -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-baseline">
+<label class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs">
+<span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm flex items-center justify-center font-bold">1</span>
+                What is your primary state of residence?
+              </label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">राज्य / ರಾಜ್ಯ</span>
+</div>
+<div class="relative">
+<select class="w-full h-12 bg-surface-container-low rounded-xl px-space-md font-body-md text-body-md text-on-surface appearance-none focus:outline-none focus:bg-surface-container-lowest shadow-sm transition-all pr-10 cursor-pointer">
+<option selected="" value="KA">Karnataka (ಕರ್ನಾಟಕ) - Home State</option>
+<option value="MH">Maharashtra (महाराष्ट्र)</option>
+<option value="UP">Uttar Pradesh (उत्तर प्रदेश)</option>
+<option value="TN">Tamil Nadu (தமிழ்நாடு)</option>
+<option value="RJ">Rajasthan (राजस्थान)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-on-surface-variant">arrow_drop_down</span>
+</div>
+</div>
+<!-- Q2: Age Range -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-baseline">
+<label class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs">
+<span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm flex items-center justify-center font-bold">2</span>
+                Age Bracket of Primary Applicant
+              </label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">आयु सीमा / ವಯಸ್ಸು</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs">
+<button class="py-2.5 px-space-sm rounded-xl font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" type="button">18 - 25 yrs</button>
+<button class="py-2.5 px-space-sm rounded-xl font-label-lg text-label-lg bg-primary text-on-primary shadow-sm flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> 26 - 35 yrs
+              </button>
+<button class="py-2.5 px-space-sm rounded-xl font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" type="button">36 - 55 yrs</button>
+<button class="py-2.5 px-space-sm rounded-xl font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-colors" type="button">56+ Senior</button>
+</div>
+</div>
+<!-- Q3: Primary Occupation -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-baseline">
+<label class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs">
+<span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm flex items-center justify-center font-bold">3</span>
+                Primary Occupation / Livelihood
+              </label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">व्यवसाय / ಉದ್ಯೋಗ</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<!-- Selected: Small Farmer -->
+<label class="relative flex items-start gap-space-sm p-space-md rounded-2xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors shadow-sm ring-2 ring-primary">
+<input checked="" class="mt-1 accent-primary w-4 h-4 cursor-pointer" name="occupation" type="radio"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-primary font-bold flex items-center gap-1">
+                    Small Farmer / Agri Cultivator
+                    <span class="material-symbols-outlined text-sm">nature_people</span>
+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Holds operational agricultural land < 2.0 Ha</span>
+<span class="font-label-sm text-label-sm text-primary mt-1">ಕೃಷಿಕ / ಸಣ್ಣ ರೈತರು</span>
+</div>
+</label>
+<!-- Option: Salaried Professional -->
+<label class="relative flex items-start gap-space-sm p-space-md rounded-2xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="mt-1 accent-primary w-4 h-4 cursor-pointer" name="occupation" type="radio"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Salaried / Private Employee</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Formal payroll, EPF/ESIC registered</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">वेतनभोगी कर्मचारी</span>
+</div>
+</label>
+<!-- Option: Self-employed / Vendor -->
+<label class="relative flex items-start gap-space-sm p-space-md rounded-2xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="mt-1 accent-primary w-4 h-4 cursor-pointer" name="occupation" type="radio"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Street Vendor / Self-Employed</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Micro-enterprise or artisanal trades</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">ಸ್ವಯಂ ಉದ್ಯೋಗಿ / ವ್ಯಾಪಾರಿ</span>
+</div>
+</label>
+<!-- Option: Unemployed / Job Seeker -->
+<label class="relative flex items-start gap-space-sm p-space-md rounded-2xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="mt-1 accent-primary w-4 h-4 cursor-pointer" name="occupation" type="radio"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Unemployed / Job Seeker</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Graduated within the last 3 calendar years</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">ಉದ್ಯೋಗಾಕಾಂಕ್ಷಿ / बेरोजगार</span>
+</div>
+</label>
+<!-- Option: Student -->
+<label class="relative flex items-start gap-space-sm p-space-md rounded-2xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="mt-1 accent-primary w-4 h-4 cursor-pointer" name="occupation" type="radio"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Student / Enrolled Scholar</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Pursuing higher secondary, diploma or degree</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">ವಿದ್ಯಾರ್ಥಿ / छात्र</span>
+</div>
+</label>
+<!-- Option: Homemaker -->
+<label class="relative flex items-start gap-space-sm p-space-md rounded-2xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="mt-1 accent-primary w-4 h-4 cursor-pointer" name="occupation" type="radio"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Homemaker / Caregiver</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Eligible for Gruha Lakshmi & maternal credits</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">ಗೃಹಣಿ / गृहणी</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Q4: Total Family Annual Income -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-baseline">
+<label class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs">
+<span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm flex items-center justify-center font-bold">4</span>
+                Total Family Annual Income (Combined)
+              </label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">वार्षिक आय / ವಾರ್ಷಿಕ ಆದಾಯ</span>
+</div>
+<!-- Segmented Income Selector -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-xs p-1 bg-surface-container-low rounded-2xl">
+<button class="py-3 px-space-xs rounded-xl font-label-lg text-label-lg bg-primary-container text-on-primary-container shadow-sm flex flex-col items-center" type="button">
+<span>Under ₹1.5 Lakh</span>
+<span class="font-label-sm text-label-sm opacity-80 font-normal">BPL / Priority Ration</span>
+</button>
+<button class="py-3 px-space-xs rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high transition-colors flex flex-col items-center" type="button">
+<span>₹1.5L - ₹3.0 Lakh</span>
+<span class="font-label-sm text-label-sm opacity-80 font-normal">EWS Threshold</span>
+</button>
+<button class="py-3 px-space-xs rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high transition-colors flex flex-col items-center" type="button">
+<span>₹3.0L - ₹6.0 Lakh</span>
+<span class="font-label-sm text-label-sm opacity-80 font-normal">MIG-I Bracket</span>
+</button>
+<button class="py-3 px-space-xs rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high transition-colors flex flex-col items-center" type="button">
+<span>Above ₹6.0 Lakh</span>
+<span class="font-label-sm text-label-sm opacity-80 font-normal">Standard Taxpayer</span>
+</button>
+</div>
+</div>
+<!-- Q5: Social Category / Special Status -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-baseline">
+<label class="font-title-md text-title-md text-on-surface flex items-center gap-space-xs">
+<span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm flex items-center justify-center font-bold">5</span>
+                Social Category & Affirmative Criteria
+              </label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Multi-select applicable tags</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-space-sm">
+<label class="flex items-center gap-space-xs p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input checked="" class="w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox"/>
+<span class="font-label-lg text-label-lg text-on-surface">OBC (Other Backward)</span>
+</label>
+<label class="flex items-center gap-space-xs p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox"/>
+<span class="font-label-lg text-label-lg text-on-surface">SC / ST Categories</span>
+</label>
+<label class="flex items-center gap-space-xs p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox"/>
+<span class="font-label-lg text-label-lg text-on-surface">Minority Community</span>
+</label>
+<label class="flex items-center gap-space-xs p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox"/>
+<span class="font-label-lg text-label-lg text-on-surface">Divyangjan (PWD)</span>
+</label>
+<label class="flex items-center gap-space-xs p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox"/>
+<span class="font-label-lg text-label-lg text-on-surface">Female Headed Family</span>
+</label>
+<label class="flex items-center gap-space-xs p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox"/>
+<span class="font-label-lg text-label-lg text-on-surface">None of these</span>
+</label>
+</div>
+</div>
+<!-- Wizard Actions Navigation Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-lg">
+<button class="w-full sm:w-auto px-space-lg py-3 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-space-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+              Previous Step
+            </button>
+<div class="flex items-center gap-space-sm w-full sm:w-auto">
+<button class="w-full sm:w-auto px-space-lg py-3 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg shadow-sm flex items-center justify-center gap-space-xs transition-colors" type="button">
+<span>Check Instant Eligibility</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+<!-- Trust Assurance & Data Privacy Card -->
+<div class="p-space-md rounded-2xl bg-surface-container-low flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm flex-shrink-0">
+<span class="material-symbols-outlined text-2xl">shield_person</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Statutory Privacy Assurance • गोपनीयता गारंटी</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Your self-declared criteria are calculated strictly on your local browser session. No personal biometric or Aadhaar identifiers are cached or sent to private marketing trackers.
+          </p>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Dynamic Live Eligibility Results Preview (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<!-- Live Counter / Banner Header -->
+<div class="relative overflow-hidden rounded-3xl bg-surface-container-lowest p-space-md md:p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-on-primary-container animate-pulse"></span>
+            Real-Time Engine Sync
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Profile Score: <strong>94/100</strong></span>
+</div>
+<div class="flex items-center gap-space-md py-space-xs">
+<div class="w-14 h-14 rounded-2xl bg-tertiary text-on-tertiary flex items-center justify-center shadow-md flex-shrink-0">
+<span class="material-symbols-outlined text-3xl">celebration</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">
+              7 Schemes Detected
+            </h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+              Matched for small farmer status in Karnataka
+            </span>
+</div>
+</div>
+<!-- Vernacular Interpretation Switcher -->
+<div class="flex items-center gap-space-xs mt-space-md pt-space-sm bg-surface-container-low p-space-xs rounded-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant pl-space-xs">Summary:</span>
+<button class="px-space-xs py-1 rounded-lg bg-surface-container-lowest text-primary font-label-sm text-label-sm shadow-sm font-semibold" type="button">
+            English
+          </button>
+<button class="px-space-xs py-1 rounded-lg hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-colors" type="button">
+            हिंदी व्याख्या
+          </button>
+<button class="px-space-xs py-1 rounded-lg hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-colors" type="button">
+            ಕನ್ನಡ ಸಾರಾಂಶ
+          </button>
+</div>
+</div>
+<!-- Section: High Likelihood (4 Schemes) -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-space-xs">
+<span class="font-label-lg text-label-lg text-primary flex items-center gap-1.5 uppercase tracking-wide">
+<span class="material-symbols-outlined text-base">verified</span>
+            High Likelihood (4 Schemes)
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">100% Parameter Match</span>
+</div>
+<!-- Scheme 1: PM-KISAN -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold">Central Scheme</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ministry of Agriculture</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1">PM-KISAN Samman Nidhi</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">₹6,000 / year direct bank transfer in 3 tri-annual tranches of ₹2,000.</p>
+</div>
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+</span>
+</div>
+<div class="p-space-xs rounded-xl bg-surface-container-low flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">policy</span>
+              Gazette Ref: GSR-34(E)/2019
+            </span>
+<span class="text-primary font-semibold">Verified Land Criterion</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Karnataka Fruit ID Linked</span>
+<button class="px-space-md py-1.5 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-sm text-label-sm font-semibold transition-colors flex items-center gap-1" type="button">
+<span>View Required Docs</span>
+<span class="material-symbols-outlined text-sm">description</span>
+</button>
+</div>
+</div>
+<!-- Scheme 2: PM Fasal Bima Yojana -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold">Central + State</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Crop Risk Protection</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1">PM Fasal Bima Yojana (PMFBY)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Comprehensive insurance against non-preventable natural risks from sowing to harvest.</p>
+</div>
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Premium Subsidy: <strong>Up to 90%</strong></span>
+<button class="px-space-md py-1.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold transition-colors" type="button">
+              View Guidelines
+            </button>
+</div>
+</div>
+<!-- Scheme 3: Krishi Sinchayee Yojana -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold">Karnataka Agri</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Water Management</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1">PM Krishi Sinchayee (Drip Subsidy)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">70% capital subsidy for installing precision micro-irrigation sets on small landholdings.</p>
+</div>
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Applicable in all 31 KA Districts</span>
+<button class="px-space-md py-1.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold transition-colors" type="button">
+              View Guidelines
+            </button>
+</div>
+</div>
+<!-- Scheme 4: Ayushman Bharat PM-JAY -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold">National Health</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Health Cover</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1">Ayushman Bharat - PM-JAY / Arogya KA</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">₹5,00,000 per family per year cashless hospitalization coverage for secondary & tertiary care.</p>
+</div>
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Automatic SECC BPL Match</span>
+<button class="px-space-md py-1.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold transition-colors" type="button">
+              Card Download Steps
+            </button>
+</div>
+</div>
+</div>
+<!-- Section: Action Required / More Info Needed (2 Schemes) -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between px-space-xs">
+<span class="font-label-lg text-label-lg text-tertiary flex items-center gap-1.5 uppercase tracking-wide">
+<span class="material-symbols-outlined text-base">info</span>
+            Action Required (2 Schemes)
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pending Secondary Verification</span>
+</div>
+<!-- Scheme 5: PM Surya Ghar -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold">Renewable Energy</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Electricity Subsidy</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1">PM Surya Ghar: Muft Bijli Yojana</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Up to ₹78,000 subsidy for rooftop solar plant installations.</p>
+</div>
+<span class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">pending</span>
+</span>
+</div>
+<div class="p-space-sm rounded-xl bg-tertiary-fixed/30 flex items-center gap-space-xs text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-base text-tertiary">warning</span>
+            Requires active BESCOM / HESCOM electricity consumer ID & roof ownership proof.
+          </div>
+<div class="flex items-center justify-end pt-space-xs">
+<button class="px-space-md py-1.5 rounded-xl bg-tertiary text-on-tertiary hover:opacity-90 font-label-sm text-label-sm font-semibold transition-opacity" type="button">
+              Provide DISCOM Account ID
+            </button>
+</div>
+</div>
+<!-- Scheme 6: Ganga Kalyana -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold">State Subsidy</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Borewell Irrigation</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1">Karnataka Ganga Kalyana Scheme</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Free energized borewell drilling and pump distribution for small OBC/SC farmers.</p>
+</div>
+<span class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">pending</span>
+</span>
+</div>
+<div class="p-space-sm rounded-xl bg-tertiary-fixed/30 flex items-center gap-space-xs text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-base text-tertiary">warning</span>
+            Requires ground-water authority hydro-geological feasibility clearance in taluk.
+          </div>
+<div class="flex items-center justify-end pt-space-xs">
+<button class="px-space-md py-1.5 rounded-xl bg-tertiary text-on-tertiary hover:opacity-90 font-label-sm text-label-sm font-semibold transition-opacity" type="button">
+              Schedule Land Inspection
+            </button>
+</div>
+</div>
+</div>
+<!-- Section: Likely Ineligible (1 Scheme with transparent reason) -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between px-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface-variant flex items-center gap-1.5 uppercase tracking-wide">
+<span class="material-symbols-outlined text-base text-error">cancel</span>
+            Likely Ineligible (1 Scheme)
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Statutory Disqualification</span>
+</div>
+<div class="p-space-md rounded-2xl bg-surface-container-low opacity-90 flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-bold">Karnataka Youth</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Unemployment Stipend</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1">Karnataka Yuva Nidhi Scheme</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">₹3,000 monthly allowance for unemployed degree holders.</p>
+</div>
+<span class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</span>
+</div>
+<!-- Reason Callout -->
+<div class="p-space-xs rounded-xl bg-error-container/50 text-on-error-container font-label-sm text-label-sm flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-error mt-0.5">error</span>
+<span>
+<strong>Disqualification Rule:</strong> Declared age is 26-35 and occupation is 'Farmer'. Scheme is reserved exclusively for fresh graduates without employment within 180 days of graduation.
+            </span>
+</div>
+</div>
+</div>
+<!-- Right Column Footer: Export & Official Certificate -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-xl">download_for_offline</span>
+<span class="font-label-md text-label-md text-on-surface">Download Eligibility Summary PDF</span>
+</div>
+<button class="px-space-md py-1.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold transition-colors" type="button">
+          Print / PDF
+        </button>
+</div>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-low py-space-md"><div class="max-w-7xl mx-auto px-margin flex flex-col md:flex-row items-center justify-between gap-space-sm text-center md:text-left"><div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant"><span class="material-symbols-outlined text-primary text-[18px]">verified_user</span><span>Empowering 100M+ citizens across India • Verified official government portals • Data encrypted and private</span></div><div class="flex items-center gap-space-md font-label-sm text-label-sm text-on-surface-variant"><a class="hover:text-primary transition-colors" href="#">National Portal</a><a class="hover:text-primary transition-colors" href="#">Digital India</a><a class="hover:text-primary transition-colors" href="#">Terms & Statutory Privacy</a></div></div></footer></body></html>

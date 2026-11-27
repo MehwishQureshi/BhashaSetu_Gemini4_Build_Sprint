@@ -1,0 +1,457 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated citizen or guest user preferences and profile settings isolated per UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "hi", "kn"],
+          "maxLength": 5
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "district": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "isGuest": {
+          "type": "boolean"
+        },
+        "highContrast": {
+          "type": "boolean"
+        },
+        "largeText": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "preferredLanguage",
+        "isGuest",
+        "highContrast",
+        "largeText",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Scheme": {
+      "title": "Scheme",
+      "description": "Verified Central or State government scheme metadata sourced from official portals.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "level": {
+          "type": "string",
+          "enum": ["central", "state", "joint"],
+          "maxLength": 16
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "ministryOrDepartment": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180
+        },
+        "shortBenefit": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "officialSourceUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 500
+        },
+        "officialApplicationUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 500
+        },
+        "lastVerifiedDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 32
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "level",
+        "state",
+        "ministryOrDepartment",
+        "shortBenefit",
+        "officialSourceUrl",
+        "officialApplicationUrl",
+        "lastVerifiedDate",
+        "updatedAt"
+      ]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "User-saved government scheme bookmark.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schemeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schemeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "schemeId", "schemeName", "category", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Ask BhashaSetu multilingual conversation thread owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi", "kn"],
+          "maxLength": 5
+        },
+        "messageCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "title", "language", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message turn inside a user conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "maxLength": 16
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi", "kn"],
+          "maxLength": 5
+        },
+        "matchedSchemeIds": {
+          "type": "array"
+        },
+        "followUpQuestions": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "conversationId", "role", "content", "language", "createdAt"]
+    },
+    "DocumentRecord": {
+      "title": "DocumentRecord",
+      "description": "Uploaded document metadata, private storage path, and structured Gemini analysis.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["application/pdf", "image/jpeg", "image/png"],
+          "maxLength": 64
+        },
+        "fileSizeBytes": {
+          "type": "integer"
+        },
+        "storagePath": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi", "kn"],
+          "maxLength": 5
+        },
+        "documentType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "importantInformation": {
+          "type": "array"
+        },
+        "datesAndDeadlines": {
+          "type": "array"
+        },
+        "eligibilityRequirements": {
+          "type": "array"
+        },
+        "requiredDocuments": {
+          "type": "array"
+        },
+        "instructions": {
+          "type": "array"
+        },
+        "actionableNextSteps": {
+          "type": "array"
+        },
+        "notFoundInDocument": {
+          "type": "array"
+        },
+        "plainLanguageExplanation": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "authenticityNotice": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "fileName",
+        "mimeType",
+        "fileSizeBytes",
+        "language",
+        "documentType",
+        "summary",
+        "importantInformation",
+        "datesAndDeadlines",
+        "eligibilityRequirements",
+        "requiredDocuments",
+        "instructions",
+        "actionableNextSteps",
+        "notFoundInDocument",
+        "plainLanguageExplanation",
+        "authenticityNotice",
+        "createdAt"
+      ]
+    },
+    "EligibilityAssessment": {
+      "title": "EligibilityAssessment",
+      "description": "Deterministic eligibility check inputs, categorized scheme counts, and localized Gemini summary.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "district": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "ageBracket": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "occupation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "incomeBracket": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "socialCategories": {
+          "type": "array"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi", "kn"],
+          "maxLength": 5
+        },
+        "potentiallyEligibleIds": {
+          "type": "array"
+        },
+        "moreInfoIds": {
+          "type": "array"
+        },
+        "likelyIneligibleIds": {
+          "type": "array"
+        },
+        "aiExplanation": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "state",
+        "ageBracket",
+        "occupation",
+        "incomeBracket",
+        "socialCategories",
+        "language",
+        "potentiallyEligibleIds",
+        "moreInfoIds",
+        "likelyIneligibleIds",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private citizen profile and accessibility/language preferences isolated by UID."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "User's saved government scheme bookmarks."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User's Ask BhashaSetu multilingual conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Individual messages belonging to a user's conversation thread."
+    },
+    "/users/{userId}/documents/{documentId}": {
+      "schema": { "$ref": "#/entities/DocumentRecord" },
+      "description": "User's uploaded document metadata and structured Gemini analysis."
+    },
+    "/users/{userId}/eligibilityAssessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/EligibilityAssessment" },
+      "description": "User's saved deterministic eligibility assessments."
+    },
+    "/schemes/{schemeId}": {
+      "schema": { "$ref": "#/entities/Scheme" },
+      "description": "Read-only verified government scheme catalog."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "BhashaSetu",
+  "description": "Multilingual AI-powered Indian government-services navigator supporting English, Hindi, and Kannada with verified scheme discovery, deterministic eligibility evaluation, document analysis, and grounded Gemini guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

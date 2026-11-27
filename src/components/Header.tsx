@@ -17,12 +17,15 @@ import {
   Landmark,
   Menu,
   MessageSquareText,
+  Moon,
+  Sun,
   User,
   X,
 } from 'lucide-react';
 import { APP_CONFIG } from '../config/appConfig.ts';
 import { useApp } from '../context/AppContext.tsx';
 import type { NavSection } from '../types/index.ts';
+import { PWAInstallButton } from './PWAInstallButton.tsx';
 
 export const Header: React.FC = () => {
   const {
@@ -35,6 +38,8 @@ export const Header: React.FC = () => {
     setLargeText,
     highContrast,
     setHighContrast,
+    themeMode,
+    toggleThemeMode,
     firebaseUser,
     userProfile,
     setShowAuthModal,
@@ -142,7 +147,7 @@ export const Header: React.FC = () => {
               })}
             </div>
 
-            {/* Accessibility Toolbar (A / A+ / Contrast) */}
+            {/* Accessibility & Theme Toolbar (A / A+ / Contrast / Dark Mode) */}
             <div className="hidden lg:flex items-center gap-1 px-1.5 py-1 rounded-lg bg-surface-container-low">
               <button
                 type="button"
@@ -182,6 +187,24 @@ export const Header: React.FC = () => {
               >
                 <Contrast className="w-3.5 h-3.5" />
               </button>
+              <button
+                type="button"
+                onClick={toggleThemeMode}
+                title={themeMode === 'dark' ? t.accessibility.lightMode : t.accessibility.darkMode}
+                aria-label={themeMode === 'dark' ? t.accessibility.lightMode : t.accessibility.darkMode}
+                aria-pressed={themeMode === 'dark'}
+                className={`p-1 rounded transition-colors cursor-pointer ${
+                  themeMode === 'dark'
+                    ? 'bg-primary text-on-primary'
+                    : 'text-on-surface-variant hover:bg-surface-container-high'
+                }`}
+              >
+                {themeMode === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              </button>
+            </div>
+
+            <div className="hidden md:flex">
+              <PWAInstallButton compact />
             </div>
 
             {/* Citizen Profile / Account Trigger */}
@@ -256,9 +279,9 @@ export const Header: React.FC = () => {
                 <span>{t.nav.profile}</span>
               </button>
 
-              {/* Mobile Accessibility Controls */}
-              <div className="mt-2 pt-3 border-t border-outline-variant/25 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
+              {/* Mobile Accessibility & Theme Controls */}
+              <div className="mt-2 pt-3 border-t border-outline-variant/25 flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setLargeText(!largeText)}
@@ -281,6 +304,28 @@ export const Header: React.FC = () => {
                   >
                     {t.accessibility.contrastMode}
                   </button>
+                  <button
+                    type="button"
+                    onClick={toggleThemeMode}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer ${
+                      themeMode === 'dark'
+                        ? 'bg-primary text-on-primary'
+                        : 'bg-surface-container-low text-on-surface'
+                    }`}
+                  >
+                    {themeMode === 'dark' ? (
+                      <>
+                        <Sun className="w-3.5 h-3.5" />
+                        <span>{t.accessibility.lightMode}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Moon className="w-3.5 h-3.5" />
+                        <span>{t.accessibility.darkMode}</span>
+                      </>
+                    )}
+                  </button>
+                  <PWAInstallButton compact />
                 </div>
                 {!firebaseUser && (
                   <button

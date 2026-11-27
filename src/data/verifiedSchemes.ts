@@ -367,7 +367,7 @@ export const VERIFIED_SCHEMES: GovernmentScheme[] = [
     shortBenefit: {
       en: '₹3,000/month for unemployed degree holders and ₹1,500/month for diploma holders (up to 2 years).',
       hi: 'बेरोजगार स्नातक युवाओं को ₹3,000/माह और डिप्लोमा धारकों को ₹1,500/माह (अधिकतम 2 वर्ष तक)।',
-      kn: 'ನಿರುದ್ಯೋಗಿ ಪದವೀಧರರಿಗೆ ₹3,000/ತಿಂಗಳು ಮತ್ತು ಡಿಪ್ಲೊಮಾ धारಕರಿಗೆ ₹1,500/ತಿಂಗಳು (2 ವರ್ಷಗಳವರೆಗೆ).',
+      kn: 'ನಿರುದ್ಯೋಗಿ ಪದವೀಧರರಿಗೆ ₹3,000/ತಿಂಗಳು ಮತ್ತು ಡಿಪ್ಲೊಮಾ ಧಾರಕರಿಗೆ ₹1,500/ತಿಂಗಳು (2 ವರ್ಷಗಳವರೆಗೆ).',
     },
     description: {
       en: 'Under Karnataka’s Five Guarantees, Yuva Nidhi provides monthly unemployment assistance for up to 24 months (or until employment) to domiciled graduates and diploma holders who remain unemployed 180 days after passing.',
@@ -969,6 +969,335 @@ export const VERIFIED_SCHEMES: GovernmentScheme[] = [
         en: 'IGNOAPS is for senior citizens aged 60+ from BPL households.',
         hi: 'आईजीएनओएपीएस केवल 60+ आयु के बीपीएल वरिष्ठ नागरिकों के लिए है।',
         kn: 'IGNOAPS ಯೋಜನೆಯು 60+ ವಯಸ್ಸಿನ BPL ಹಿರಿಯ ನಾಗರಿಕರಿಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ.',
+      },
+    },
+  },
+  {
+    id: 'maharashtra-ladki-bahin',
+    name: {
+      en: 'Mukhyamantri Majhi Ladki Bahin Yojana (Maharashtra)',
+      hi: 'मुख्यमंत्री माझी लाडकी बहीण योजना (महाराष्ट्र)',
+      kn: 'ಮುಖ್ಯಮಂತ್ರಿ ಮಾಝಿ ಲಾಡ್ಕಿ ಬಹಿಣ್ ಯೋಜನೆ (ಮಹಾರಾಷ್ಟ್ರ)',
+    },
+    category: 'Women & Family',
+    level: 'state',
+    state: 'Maharashtra',
+    stateCode: 'MH',
+    ministryOrDepartment: 'Department of Women & Child Development, Govt. of Maharashtra',
+    gazetteOrPortalRef: 'ladakibahin.maharashtra.gov.in • State DBT',
+    beneficiaryGroups: ['Women Citizens (Maharashtra, 21–65 yrs)', 'Low-Income Families'],
+    shortBenefit: {
+      en: '₹1,500 per month financial assistance via DBT to eligible women domiciled in Maharashtra.',
+      hi: 'महाराष्ट्र की पात्र निवासी महिलाओं को डीबीटी द्वारा ₹1,500 प्रति माह की आर्थिक सहायता।',
+      kn: 'ಮಹಾರಾಷ್ಟ್ರದ ಅರ್ಹ ಮಹಿಳೆಯರಿಗೆ ಡಿಬಿಟಿ ಮೂಲಕ ತಿಂಗಳಿಗೆ ₹1,500 ಆರ್ಥಿಕ ಸಹಾಯ.',
+    },
+    description: {
+      en: 'State welfare initiative by the Government of Maharashtra offering monthly direct bank transfers to support economic independence, nutrition, and family well-being of eligible women aged 21 to 65.',
+      hi: 'महाराष्ट्र सरकार की योजना जो 21 से 65 वर्ष की पात्र महिलाओं को आर्थिक आत्मनिर्भरता और परिवार के पोषण हेतु मासिक प्रत्यक्ष बैंक सहायता प्रदान करती है।',
+      kn: '21 ರಿಂದ 65 ವರ್ಷ ವಯಸ್ಸಿನ ಮಹಾರಾಷ್ಟ್ರದ ಅರ್ಹ ಮಹಿಳೆಯರ ಆರ್ಥಿಕ ಸ್ವಾವಲಂಬನೆ ಮತ್ತು ಕುಟುಂಬ ಪೋಷಣೆಗಾಗಿ ಮಾಸಿಕ ನೇರ ಬ್ಯಾಂಕ್ ನೆರವು ನೀಡುವ ರಾಜ್ಯ ಯೋಜನೆ.',
+    },
+    benefits: [
+      {
+        en: '₹1,500 per month transferred directly to the beneficiary’s Aadhaar-linked bank account.',
+        hi: 'लाभार्थी के आधार से जुड़े बैंक खाते में प्रति माह ₹1,500 सीधे ट्रांसफर।',
+        kn: 'ಫಲಾನುಭವಿಯ ಆಧಾರ್ ಜೋಡಿತ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ತಿಂಗಳಿಗೆ ₹1,500 ನೇರ ವರ್ಗಾವಣೆ.',
+      },
+    ],
+    eligibilityCriteria: [
+      {
+        en: 'Woman domiciled in Maharashtra aged between 21 and 65 years.',
+        hi: 'महाराष्ट्र की निवासी 21 से 65 वर्ष आयु की महिला।',
+        kn: '21 ರಿಂದ 65 ವರ್ಷ ವಯಸ್ಸಿನ ಮಹಾರಾಷ್ಟ್ರ ನಿವಾಸಿ ಮಹಿಳೆ.',
+      },
+      {
+        en: 'Combined annual family income must not exceed ₹2.5 lakh and no family member should be an income tax payer.',
+        hi: 'परिवार की कुल वार्षिक आय ₹2.5 लाख से अधिक न हो और कोई सदस्य आयकर दाता न हो।',
+        kn: 'ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ ₹2.5 ಲಕ್ಷ ಮೀರಬಾರದು ಹಾಗೂ ಯಾರೂ ಆದಾಯ ತೆರಿಗೆ ಪಾವತಿದಾರರಾಗಿರಬಾರದು.',
+      },
+    ],
+    requiredDocuments: [
+      {
+        en: 'Maharashtra Domicile Certificate (or 15-year-old Ration Card / Voter ID / Birth Certificate)',
+        hi: 'महाराष्ट्र निवास प्रमाण पत्र (या 15 वर्ष पुराना राशन कार्ड / मतदाता पहचान पत्र)',
+        kn: 'ಮಹಾರಾಷ್ಟ್ರ ನಿವಾಸ ಪ್ರಮಾಣಪತ್ರ (ಅಥವಾ 15 ವರ್ಷ ಹಳೆಯ ಪಡಿತರ ಚೀಟಿ / ಮತದಾರರ ಗುರುತಿನ ಚೀಟಿ)',
+      },
+      {
+        en: 'Income Certificate (up to ₹2.5L) or Yellow/Orange Ration Card & Aadhaar-seeded bank account',
+        hi: 'आय प्रमाण पत्र (₹2.5 लाख तक) या पीला/नारंगी राशन कार्ड और आधार से जुड़ा बैंक खाता',
+        kn: 'ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ (₹2.5 ಲಕ್ಷದವರೆಗೆ) ಅಥವಾ ಹಳದಿ/ಕಿತ್ತಳೆ ಪಡಿತರ ಚೀಟಿ ಮತ್ತು ಆಧಾರ್ ಜೋಡಿತ ಬ್ಯಾಂಕ್ ಖಾತೆ',
+      },
+    ],
+    applicationSteps: [
+      {
+        en: 'Apply online at ladakibahin.maharashtra.gov.in or through an Anganwadi Sevika / Setu Suvidha Kendra.',
+        hi: 'ladakibahin.maharashtra.gov.in पर ऑनलाइन या आंगनवाड़ी सेविका / सेतु सुविधा केंद्र से आवेदन करें।',
+        kn: 'ladakibahin.maharashtra.gov.in ನಲ್ಲಿ ಆನ್‌ಲೈನ್ ಮೂಲಕ ಅಥವಾ ಅಂಗನವಾಡಿ / ಸೇತು ಸುವಿಧಾ ಕೇಂದ್ರದಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.',
+      },
+      {
+        en: 'Complete e-KYC and verify Aadhaar seeding with your active savings bank account.',
+        hi: 'ई-केवाईसी पूरा करें और अपने सक्रिय बचत खाते में आधार सीडिंग सत्यापित करें।',
+        kn: 'ಇ-ಕೆವೈಸಿ ಪೂರ್ಣಗೊಳಿಸಿ ಮತ್ತು ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಆಧಾರ್ ಜೋಡಣೆಯನ್ನು ದೃಢೀಕರಿಸಿ.',
+      },
+    ],
+    officialApplicationUrl: 'https://ladakibahin.maharashtra.gov.in/',
+    officialSourceUrl: 'https://ladakibahin.maharashtra.gov.in/',
+    lastVerifiedDate: '2026-11-01',
+    popular: true,
+    rules: {
+      allowedStates: ['MH'],
+      allowedAgeBrackets: ['18-25', '26-35', '36-55', '56+'],
+      allowedOccupations: ['homemaker', 'farmer', 'vendor_self_employed'],
+      maxIncomeBrackets: ['under_1_5L', '1_5L_to_3L'],
+      preferredSocialCategories: ['FemaleHeaded'],
+      disqualificationReasonTemplate: {
+        en: 'Majhi Ladki Bahin Yojana is exclusively for eligible non-taxpaying women aged 21–65 residing in Maharashtra with family income under ₹2.5 lakh.',
+        hi: 'माझी लाडकी बहीण योजना केवल महाराष्ट्र की ₹2.5 लाख से कम आय वाली पात्र महिलाओं के लिए है।',
+        kn: 'ಮಾಝಿ ಲಾಡ್ಕಿ ಬಹಿಣ್ ಯೋಜನೆಯು ಮಹಾರಾಷ್ಟ್ರದ ₹2.5 ಲಕ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ ಆದಾಯವಿರುವ ಅರ್ಹ ಮಹಿಳೆಯರಿಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ.',
+      },
+    },
+  },
+  {
+    id: 'maharashtra-mjpjay',
+    name: {
+      en: 'Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY – Maharashtra)',
+      hi: 'महात्मा ज्योतिराव फुले जन आरोग्य योजना (महाराष्ट्र)',
+      kn: 'ಮಹಾತ್ಮ ಜ್ಯೋತಿರಾವ್ ಫುಲೆ ಜನ ಆರೋಗ್ಯ ಯೋಜನೆ (ಮಹಾರಾಷ್ಟ್ರ)',
+    },
+    category: 'Healthcare',
+    level: 'state',
+    state: 'Maharashtra',
+    stateCode: 'MH',
+    ministryOrDepartment: 'Public Health Department, Govt. of Maharashtra (State Health Assurance Society)',
+    gazetteOrPortalRef: 'jeevandayee.gov.in • Universal Health Cover',
+    beneficiaryGroups: ['Domiciled Families in Maharashtra', 'All Ration Card Holders'],
+    shortBenefit: {
+      en: 'Cashless secondary and tertiary hospitalization cover up to ₹5 lakh per family per year across empanelled hospitals in Maharashtra.',
+      hi: 'महाराष्ट्र के सूचीबद्ध अस्पतालों में प्रति परिवार प्रति वर्ष ₹5 लाख तक कैशलेस उपचार कवरेज।',
+      kn: 'ಮಹಾರಾಷ್ಟ್ರದ ನೋಂದಾಯಿತ ಆಸ್ಪತ್ರೆಗಳಲ್ಲಿ ಪ್ರತಿ ಕುಟುಂಬಕ್ಕೆ ವರ್ಷಕ್ಕೆ ₹5 ಲಕ್ಷದವರೆಗೆ ನಗದು ರಹಿತ ಚಿಕಿತ್ಸೆ.',
+    },
+    description: {
+      en: 'Integrated with Ayushman Bharat PM-JAY in Maharashtra, MJPJAY provides cashless surgical and medical procedures across network hospitals for eligible families domiciled in Maharashtra.',
+      hi: 'महाराष्ट्र में आयुष्मान भारत पीएम-जेएवाई के साथ एकीकृत यह योजना पात्र परिवारों को नेटवर्क अस्पतालों में कैशलेस सर्जरी और चिकित्सा उपचार प्रदान करती है।',
+      kn: 'ಮಹಾರಾಷ್ಟ್ರದಲ್ಲಿ ಆಯುಷ್ಮಾನ್ ಭಾರತ್ PM-JAY ಜೊತೆ ಸಂಯೋಜಿತವಾಗಿರುವ ಈ ಯೋಜನೆಯು ನೋಂದಾಯಿತ ಆಸ್ಪತ್ರೆಗಳಲ್ಲಿ ನಗದು ರಹಿತ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ಮತ್ತು ಚಿಕಿತ್ಸೆ ನೀಡುತ್ತದೆ.',
+    },
+    benefits: [
+      {
+        en: 'Up to ₹5,00,000 per family per year cashless hospitalization cover across notified specialties.',
+        hi: 'अधिसूचित रोगों के लिए प्रति परिवार प्रति वर्ष ₹5,00,000 तक कैशलेस उपचार।',
+        kn: 'ಅಧಿಸೂಚಿತ ಚಿಕಿತ್ಸೆಗಳಿಗೆ ಪ್ರತಿ ಕುಟುಂಬಕ್ಕೆ ವಾರ್ಷಿಕ ₹5,00,000 ವರೆಗೆ ನಗದು ರಹಿತ ಕವರೇಜ್.',
+      },
+      {
+        en: 'Covers diagnostics, medicines, hospitalization, and follow-up consultations as per scheme package.',
+        hi: 'योजना पैकेज के अनुसार जांच, दवाइयां, भर्ती और फॉलो-अप परामर्श शामिल।',
+        kn: 'ಯೋಜನೆಯ ಪ್ಯಾಕೇಜ್ ಪ್ರಕಾರ ತಪಾಸಣೆ, ಔಷಧಿ, ದಾಖಲಾತಿ ಮತ್ತು ಫಾಲೋ-ಅಪ್ ಸೇವೆಗಳು ಒಳಗೊಂಡಿವೆ.',
+      },
+    ],
+    eligibilityCriteria: [
+      {
+        en: 'Families domiciled in Maharashtra holding valid Maharashtra Ration Cards / Domicile Proof as notified under the expanded MJPJAY-PMJAY guidelines.',
+        hi: 'विस्तारित MJPJAY-PMJAY दिशानिर्देशों के तहत वैध राशन कार्ड/निवास प्रमाण वाले महाराष्ट्र के परिवार।',
+        kn: 'ವಿಸ್ತೃತ MJPJAY-PMJAY ಮಾರ್ಗಸೂಚಿಗಳಡಿ ಮಾನ್ಯ ಪಡಿತರ ಚೀಟಿ/ನಿವಾಸ ಪ್ರಮಾಣ ಹೊಂದಿರುವ ಮಹಾರಾಷ್ಟ್ರದ ಕುಟುಂಬಗಳು.',
+      },
+    ],
+    requiredDocuments: [
+      {
+        en: 'Maharashtra Ration Card (Yellow, Orange, Antyodaya, Annapurna, or White as notified) & Domicile Proof',
+        hi: 'महाराष्ट्र राशन कार्ड और निवास प्रमाण पत्र',
+        kn: 'ಮಹಾರಾಷ್ಟ್ರ ಪಡಿತರ ಚೀಟಿ ಮತ್ತು ನಿವಾಸ ಪ್ರಮಾಣಪತ್ರ',
+      },
+      {
+        en: 'Photo Identity Proof (for Ayushman / MJPJAY e-Card issuance at Arogyamitra desk)',
+        hi: 'फोटो पहचान पत्र (आरोग्यमित्र डेस्क पर ई-कार्ड के लिए)',
+        kn: 'ಫೋಟೋ ಗುರುತಿನ ಚೀಟಿ (ಆರೋಗ್ಯಮಿತ್ರ ಕೇಂದ್ರದಲ್ಲಿ ಇ-ಕಾರ್ಡ್ ಪಡೆಯಲು)',
+      },
+    ],
+    applicationSteps: [
+      {
+        en: 'Search empanelled hospitals and covered procedures on jeevandayee.gov.in.',
+        hi: 'jeevandayee.gov.in पर सूचीबद्ध अस्पताल और शामिल उपचार देखें।',
+        kn: 'jeevandayee.gov.in ನಲ್ಲಿ ನೋಂದಾಯಿತ ಆಸ್ಪತ್ರೆಗಳು ಮತ್ತು ಚಿಕಿತ್ಸೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.',
+      },
+      {
+        en: 'Meet the Arogyamitra coordinator at any empanelled hospital with your ration card and ID for cashless pre-authorization.',
+        hi: 'कैशलेस प्री-ऑथराइजेशन के लिए सूचीबद्ध अस्पताल के आरोग्यमित्र डेस्क पर राशन कार्ड और पहचान पत्र दिखाएं।',
+        kn: 'ನಗದು ರಹಿತ ಚಿಕಿತ್ಸೆಗಾಗಿ ನೋಂದಾಯಿತ ಆಸ್ಪತ್ರೆಯ ಆರೋಗ್ಯಮಿತ್ರ ಕೌಂಟರ್‌ನಲ್ಲಿ ದಾಖಲೆಗಳನ್ನು ತೋರಿಸಿ.',
+      },
+    ],
+    officialApplicationUrl: 'https://www.jeevandayee.gov.in/',
+    officialSourceUrl: 'https://www.jeevandayee.gov.in/',
+    lastVerifiedDate: '2026-11-01',
+    rules: {
+      allowedStates: ['MH'],
+      disqualificationReasonTemplate: {
+        en: 'MJPJAY is a state health assurance scheme for families domiciled in Maharashtra.',
+        hi: 'एमजेपीजेएवाई केवल महाराष्ट्र के निवासी परिवारों के लिए राज्य स्वास्थ्य बीमा योजना है।',
+        kn: 'MJPJAY ಮಹಾರಾಷ್ಟ್ರದ ನಿವಾಸಿ ಕುಟುಂಬಗಳಿಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುವ ರಾಜ್ಯ ಆರೋಗ್ಯ ಯೋಜನೆಯಾಗಿದೆ.',
+      },
+    },
+  },
+  {
+    id: 'tamilnadu-kalaignar-magalir',
+    name: {
+      en: 'Kalaignar Magalir Urimai Thogai Thittam (Tamil Nadu)',
+      hi: 'कलैग्नार मगलिर उरिमई थोगई थिट्टम (तमिलनाडु)',
+      kn: 'ಕಲೈಞರ್ ಮಗಳಿರ್ ಉರಿಮೈ ತೊಗೈ ಯೋಜನೆ (ತಮಿಳುನಾಡು)',
+    },
+    category: 'Women & Family',
+    level: 'state',
+    state: 'Tamil Nadu',
+    stateCode: 'TN',
+    ministryOrDepartment: 'Department of Special Programme Implementation, Govt. of Tamil Nadu',
+    gazetteOrPortalRef: 'kmut.tn.gov.in • Women Rights Grant',
+    beneficiaryGroups: ['Women Heads of Families (Tamil Nadu, 21+ yrs)', 'Low-Income Households'],
+    shortBenefit: {
+      en: '₹1,000 per month basic income grant transferred directly to eligible women heads of households in Tamil Nadu.',
+      hi: 'तमिलनाडु की पात्र महिला परिवार मुखियाओं को सीधे बैंक खाते में ₹1,000 प्रति माह अधिकार अनुदान।',
+      kn: 'ತಮಿಳುನಾಡಿನ ಅರ್ಹ ಕುಟುಂಬದ ಯಜಮಾನಿಯರಿಗೆ ತಿಂಗಳಿಗೆ ₹1,000 ನೇರ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ.',
+    },
+    description: {
+      en: 'Flagship rights-based monthly income support scheme of the Government of Tamil Nadu recognizing the unpaid domestic work and economic dignity of eligible women heads of families.',
+      hi: 'तमिलनाडु सरकार की प्रमुख मासिक आय सहायता योजना जो पात्र महिला परिवार मुखियाओं के श्रम और आर्थिक सम्मान को मान्यता देती है।',
+      kn: 'ತಮಿಳುನಾಡು ಸರ್ಕಾರದ ಪ್ರಮುಖ ಮಾಸಿಕ ಆದಾಯ ನೆರವು ಯೋಜನೆಯಾಗಿದ್ದು, ಅರ್ಹ ಮಹಿಳಾ ಕುಟುಂಬ ಮುಖ್ಯಸ್ಥರಿಗೆ ಆರ್ಥಿಕ ಬಲ ನೀಡುತ್ತದೆ.',
+    },
+    benefits: [
+      {
+        en: '₹1,000/month (₹12,000/year) credited directly to the beneficiary’s bank account.',
+        hi: 'लाभार्थी के बैंक खाते में सीधे ₹1,000/माह (₹12,000/वर्ष)।',
+        kn: 'ಫಲಾನುಭವಿಯ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ನೇರವಾಗಿ ₹1,000/ತಿಂಗಳು (₹12,000/ವರ್ಷ).',
+      },
+    ],
+    eligibilityCriteria: [
+      {
+        en: 'Woman head of family aged 21 years or above residing in Tamil Nadu with a valid Family Ration Card.',
+        hi: 'वैध परिवार राशन कार्ड के साथ तमिलनाडु में रहने वाली 21 वर्ष या उससे अधिक आयु की महिला मुखिया।',
+        kn: 'ಮಾನ್ಯ ಕುಟುಂಬ ಪಡಿತರ ಚೀಟಿಯೊಂದಿಗೆ ತಮಿಳುನಾಡಿನಲ್ಲಿ ವಾಸಿಸುವ 21+ ವರ್ಷದ ಮಹಿಳಾ ಮುಖ್ಯಸ್ಥೆ.',
+      },
+      {
+        en: 'Annual family income below ₹2.5 lakh, domestic electricity consumption under 3,600 units/year, and landholding within prescribed limits.',
+        hi: 'वार्षिक पारिवारिक आय ₹2.5 लाख से कम, घरेलू बिजली खपत 3,600 यूनिट/वर्ष से कम और निर्धारित भूमि सीमा के भीतर।',
+        kn: 'ವಾರ್ಷಿಕ ಕುಟುಂಬದ ಆದಾಯ ₹2.5 ಲಕ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ ಮತ್ತು ವಿದ್ಯುತ್ ಬಳಕೆ ವರ್ಷಕ್ಕೆ 3,600 ಯೂನಿಟ್ ಒಳಗಿರಬೇಕು.',
+      },
+    ],
+    requiredDocuments: [
+      {
+        en: 'Tamil Nadu Smart Family Ration Card & Active Bank Account Passbook',
+        hi: 'तमिलनाडु स्मार्ट परिवार राशन कार्ड और सक्रिय बैंक खाता पासबुक',
+        kn: 'ತಮಿಳುನಾಡು ಸ್ಮಾರ್ಟ್ ಕುಟುಂಬ ಪಡಿತರ ಚೀಟಿ ಮತ್ತು ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್',
+      },
+      {
+        en: 'Domestic Electricity Service Connection Number & Identity Proof',
+        hi: 'घरेलू बिजली कनेक्शन संख्या और पहचान पत्र',
+        kn: 'ಗೃಹ ವಿದ್ಯುತ್ ಸಂಪರ್ಕ ಸಂಖ್ಯೆ ಮತ್ತು ಗುರುತಿನ ಚೀಟಿ',
+      },
+    ],
+    applicationSteps: [
+      {
+        en: 'Check application status, eligibility guidelines, and grievance appeals on kmut.tn.gov.in.',
+        hi: 'kmut.tn.gov.in पर आवेदन की स्थिति, पात्रता नियम और अपील प्रक्रिया देखें।',
+        kn: 'kmut.tn.gov.in ನಲ್ಲಿ ಅರ್ಜಿ ಸ್ಥಿತಿ, ಅರ್ಹತಾ ನಿಯಮಗಳು ಮತ್ತು ಮೇಲ್ಮನವಿ ವಿವರ ಪರಿಶೀಲಿಸಿ.',
+      },
+      {
+        en: 'Submit new applications or appeals through notified e-Sevai / Fair Price Shop registration camps.',
+        hi: 'अधिसूचित ई-सेवई / राशन दुकान पंजीकरण शिविरों के माध्यम से आवेदन या अपील दर्ज करें।',
+        kn: 'ಅಧಿಸೂಚಿತ ಇ-ಸೇವೈ / ನ್ಯಾಯಬೆಲೆ ಅಂಗಡಿ ನೋಂದಣಿ ಶಿಬಿರಗಳಲ್ಲಿ ಅರ್ಜಿ ಅಥವಾ ಮೇಲ್ಮನವಿ ಸಲ್ಲಿಸಿ.',
+      },
+    ],
+    officialApplicationUrl: 'https://kmut.tn.gov.in/',
+    officialSourceUrl: 'https://kmut.tn.gov.in/',
+    lastVerifiedDate: '2026-11-01',
+    popular: true,
+    rules: {
+      allowedStates: ['TN'],
+      allowedOccupations: ['homemaker', 'farmer', 'vendor_self_employed'],
+      maxIncomeBrackets: ['under_1_5L', '1_5L_to_3L'],
+      preferredSocialCategories: ['FemaleHeaded'],
+      disqualificationReasonTemplate: {
+        en: 'Kalaignar Magalir Urimai Thogai is exclusively for eligible women heads of households in Tamil Nadu with annual family income below ₹2.5 lakh.',
+        hi: 'कलैग्नार मगलिर उरिमई थोगई केवल तमिलनाडु की पात्र महिला परिवार मुखियाओं के लिए है।',
+        kn: 'ಕಲೈಞರ್ ಮಗಳಿರ್ ಉರಿಮೈ ತೊಗೈ ಯೋಜನೆಯು ತಮಿಳುನಾಡಿನ ಅರ್ಹ ಮಹಿಳಾ ಕುಟುಂಬ ಮುಖ್ಯಸ್ಥರಿಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ.',
+      },
+    },
+  },
+  {
+    id: 'up-kanya-sumangala',
+    name: {
+      en: 'UP Mukhyamantri Kanya Sumangala Yojana (Uttar Pradesh)',
+      hi: 'उत्तर प्रदेश मुख्यमंत्री कन्या सुमंगला योजना',
+      kn: 'ಉತ್ತರ ಪ್ರದೇಶ ಮುಖ್ಯಮಂತ್ರಿ ಕನ್ಯಾ ಸುಮಂಗಳ ಯೋಜನೆ',
+    },
+    category: 'Education',
+    level: 'state',
+    state: 'Uttar Pradesh',
+    stateCode: 'UP',
+    ministryOrDepartment: 'Department of Women & Child Development, Govt. of Uttar Pradesh',
+    gazetteOrPortalRef: 'mksy.up.gov.in • Girl Child Education Grant',
+    beneficiaryGroups: ['Girl Child & Students (Uttar Pradesh)', 'Families with Income ≤ ₹3L'],
+    shortBenefit: {
+      en: 'Total ₹25,000 conditional cash assistance distributed across 6 educational & birth milestones for girl children in Uttar Pradesh.',
+      hi: 'उत्तर प्रदेश की बालिकाओं को जन्म से स्नातक/डिप्लोमा तक 6 चरणों में कुल ₹25,000 की आर्थिक सहायता।',
+      kn: 'ಉತ್ತರ ಪ್ರದೇಶದ ಹೆಣ್ಣು ಮಕ್ಕಳಿಗೆ ಜನನದಿಂದ ಪದವಿ/ಡಿಪ್ಲೊಮಾವರೆಗೆ 6 ಹಂತಗಳಲ್ಲಿ ಒಟ್ಟು ₹25,000 ಆರ್ಥಿಕ ನೆರವು.',
+    },
+    description: {
+      en: 'Encourages education, health, and financial security for girl children in Uttar Pradesh through six milestone-based DBT tranches from birth and immunization through Class 1, 6, 9, and undergraduate/diploma admission.',
+      hi: 'उत्तर प्रदेश में बालिकाओं की शिक्षा, स्वास्थ्य और सशक्तिकरण को बढ़ावा देने के लिए जन्म, टीकाकरण, कक्षा 1, 6, 9 और स्नातक/डिप्लोमा प्रवेश पर 6 चरणों में डीबीटी सहायता।',
+      kn: 'ಉತ್ತರ ಪ್ರದೇಶದಲ್ಲಿ ಹೆಣ್ಣು ಮಕ್ಕಳ ಶಿಕ್ಷಣ ಮತ್ತು ಆರೋಗ್ಯವನ್ನು ಉತ್ತೇಜಿಸಲು ಜನನ, ಲಸಿಕೆ, 1, 6, 9ನೇ ತರಗತಿ ಹಾಗೂ ಪದವಿ/ಡಿಪ್ಲೊಮಾ ಪ್ರವೇಶದ 6 ಹಂತಗಳಲ್ಲಿ ನೇರ ಬ್ಯಾಂಕ್ ಸಹಾಯಧನ.',
+    },
+    benefits: [
+      {
+        en: 'Enhanced total grant of ₹25,000 across 6 stages (₹5,000 at birth, ₹2,000 immunization, ₹3,000 Class 1, ₹3,000 Class 6, ₹5,000 Class 9, ₹7,000 Degree/Diploma admission).',
+        hi: '6 चरणों में कुल ₹25,000 की सहायता (जन्म पर ₹5,000, टीकाकरण ₹2,000, कक्षा 1 ₹3,000, कक्षा 6 ₹3,000, कक्षा 9 ₹5,000, स्नातक/डिप्लोमा ₹7,000)।',
+        kn: '6 ಹಂತಗಳಲ್ಲಿ ಒಟ್ಟು ₹25,000 ನೆರವು (ಜನನ ₹5,000, ಲಸಿಕೆ ₹2,000, 1ನೇ ತರಗತಿ ₹3,000, 6ನೇ ₹3,000, 9ನೇ ₹5,000, ಪದವಿ/ಡಿಪ್ಲೊಮಾ ₹7,000).',
+      },
+    ],
+    eligibilityCriteria: [
+      {
+        en: 'Permanent resident of Uttar Pradesh with maximum two children in the family (exception for twins on second delivery).',
+        hi: 'उत्तर प्रदेश का स्थायी निवासी और परिवार में अधिकतम दो बच्चे।',
+        kn: 'ಉತ್ತರ ಪ್ರದೇಶದ ಶಾಶ್ವತ ನಿವಾಸಿ ಹಾಗೂ ಕುಟುಂಬದಲ್ಲಿ ಗರಿಷ್ಠ ಎರಡು ಮಕ್ಕಳು.',
+      },
+      {
+        en: 'Combined annual family income must not exceed ₹3,00,000.',
+        hi: 'परिवार की कुल वार्षिक आय ₹3,00,000 से अधिक नहीं होनी चाहिए।',
+        kn: 'ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ ₹3,00,000 ಮೀರಬಾರದು.',
+      },
+    ],
+    requiredDocuments: [
+      {
+        en: 'UP Residence Proof, Family Income Certificate (≤ ₹3L), and Bank Account Passbook',
+        hi: 'उत्तर प्रदेश निवास प्रमाण, आय प्रमाण पत्र (₹3 लाख तक) और बैंक पासबुक',
+        kn: 'ಉತ್ತರ ಪ್ರದೇಶ ನಿವಾಸ ಪ್ರಮಾಣಪತ್ರ, ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ (₹3 ಲಕ್ಷದವರೆಗೆ) ಮತ್ತು ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್',
+      },
+      {
+        en: 'Birth / Immunization / School or College Admission Certificate for the relevant milestone',
+        hi: 'संबंधित चरण के लिए जन्म / टीकाकरण / विद्यालय या कॉलेज प्रवेश प्रमाण पत्र',
+        kn: 'ಸಂಬಂಧಿತ ಹಂತದ ಜನನ / ಲಸಿಕೆ / ಶಾಲೆ ಅಥವಾ ಕಾಲೇಜು ಪ್ರವೇಶ ಪ್ರಮಾಣಪತ್ರ',
+      },
+    ],
+    applicationSteps: [
+      {
+        en: 'Register on the official UP Kanya Sumangala portal (mksy.up.gov.in) under Citizen’s Service Portal.',
+        hi: 'आधिकारिक पोर्टल mksy.up.gov.in पर नागरिक सेवा पोर्टल में पंजीकरण करें।',
+        kn: 'ಅಧಿಕೃತ ಪೋರ್ಟಲ್ mksy.up.gov.in ನಲ್ಲಿ ನಾಗರಿಕ ಸೇವಾ ವಿಭಾಗದಲ್ಲಿ ನೋಂದಾಯಿಸಿ.',
+      },
+      {
+        en: 'Select the applicable milestone stage, upload required certificates, and track district verification online.',
+        hi: 'उपयुक्त चरण चुनें, आवश्यक प्रमाण पत्र अपलोड करें और ऑनलाइन सत्यापन ट्रैक करें।',
+        kn: 'ಅನ್ವಯವಾಗುವ ಹಂತವನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ.',
+      },
+    ],
+    officialApplicationUrl: 'https://mksy.up.gov.in/',
+    officialSourceUrl: 'https://mksy.up.gov.in/',
+    lastVerifiedDate: '2026-11-01',
+    popular: true,
+    rules: {
+      allowedStates: ['UP'],
+      allowedAgeBrackets: ['18-25', '26-35', '36-55'],
+      allowedOccupations: ['student', 'homemaker', 'farmer', 'vendor_self_employed'],
+      maxIncomeBrackets: ['under_1_5L', '1_5L_to_3L'],
+      disqualificationReasonTemplate: {
+        en: 'UP Kanya Sumangala Yojana is exclusively for permanent residents of Uttar Pradesh with annual family income up to ₹3 lakh.',
+        hi: 'कन्या सुमंगला योजना केवल उत्तर प्रदेश के ₹3 लाख तक आय वाले स्थायी निवासियों के लिए है।',
+        kn: 'ಕನ್ಯಾ ಸುಮಂಗಳ ಯೋಜನೆಯು ₹3 ಲಕ್ಷದವರೆಗೆ ಆದಾಯವಿರುವ ಉತ್ತರ ಪ್ರದೇಶದ ನಿವಾಸಿಗಳಿಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ.',
       },
     },
   },

@@ -780,7 +780,7 @@ export const EligibilityCheckerScreen: React.FC = () => {
             )}
 
             {evaluation?.aiExplanation && (
-              <div className="p-4 rounded-2xl bg-[#F0FDFA] border border-[#CCFBF1] text-sm text-[#115E59] flex flex-col gap-1.5">
+              <div className="p-4 rounded-2xl bhashasetu-ai-surface text-sm flex flex-col gap-1.5">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Gemini Plain-Language Summary</span>

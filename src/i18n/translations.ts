@@ -31,6 +31,8 @@ export interface TranslationDictionary {
     standardText: string;
     largeText: string;
     contrastMode: string;
+    darkMode: string;
+    lightMode: string;
   };
   onboarding: {
     welcomeTitle: string;
@@ -222,6 +224,32 @@ export interface TranslationDictionary {
     digitalIndia: string;
     privacyLink: string;
   };
+  enhancements: {
+    voiceStart: string;
+    voiceListening: string;
+    listen: string;
+    stopListening: string;
+    checklistBtn: string;
+    checklistTitle: string;
+    docsReady: string;
+    copyChecklist: string;
+    copied: string;
+    shareChecklist: string;
+    compareAdd: string;
+    compareAdded: string;
+    compareTitle: string;
+    compareSubtitle: string;
+    compareNow: string;
+    clearSelection: string;
+    maxCompareNote: string;
+    installApp: string;
+    installIOS: string;
+    installIOSTitle: string;
+    installIOSStep1: string;
+    installIOSStep2: string;
+    offlineBanner: string;
+    close: string;
+  };
 }
 
 export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
@@ -248,6 +276,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       standardText: 'Standard text size',
       largeText: 'Larger text size',
       contrastMode: 'High contrast mode',
+      darkMode: 'Dark mode',
+      lightMode: 'Light mode',
     },
     onboarding: {
       welcomeTitle: 'Welcome to BhashaSetu',
@@ -439,6 +469,32 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       digitalIndia: 'Digital India',
       privacyLink: 'Privacy & Disclaimer',
     },
+    enhancements: {
+      voiceStart: 'Speak query',
+      voiceListening: 'Listening...',
+      listen: 'Listen',
+      stopListening: 'Stop',
+      checklistBtn: 'Checklist & Print',
+      checklistTitle: 'Application Checklist',
+      docsReady: 'ready',
+      copyChecklist: 'Copy Text',
+      copied: 'Copied',
+      shareChecklist: 'Share',
+      compareAdd: 'Compare',
+      compareAdded: 'Selected',
+      compareTitle: 'Compare Verified Schemes',
+      compareSubtitle: 'Side-by-side comparison of verified benefits, eligibility, and required documents.',
+      compareNow: 'Compare Schemes',
+      clearSelection: 'Clear',
+      maxCompareNote: 'Select up to 3 schemes',
+      installApp: 'Install App',
+      installIOS: 'Install on iOS',
+      installIOSTitle: 'Install BhashaSetu on iPhone / iPad',
+      installIOSStep1: 'Tap the Share button in the Safari toolbar.',
+      installIOSStep2: 'Scroll down and tap Add to Home Screen.',
+      offlineBanner: 'Offline Mode — Browsing cached verified schemes.',
+      close: 'Close',
+    },
   },
   hi: {
     brand: {
@@ -463,6 +519,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       standardText: 'सामान्य अक्षर आकार',
       largeText: 'बड़ा अक्षर आकार',
       contrastMode: 'उच्च कंट्रास्ट मोड',
+      darkMode: 'डार्क मोड',
+      lightMode: 'लाइट मोड',
     },
     onboarding: {
       welcomeTitle: 'भाषासेतु में आपका स्वागत है',
@@ -654,6 +712,32 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       digitalIndia: 'डिजिटल इंडिया',
       privacyLink: 'गोपनीयता एवं अस्वीकरण',
     },
+    enhancements: {
+      voiceStart: 'बोलकर पूछें',
+      voiceListening: 'सुन रहे हैं...',
+      listen: 'सुनें',
+      stopListening: 'रोकें',
+      checklistBtn: 'चेकलिस्ट व प्रिंट',
+      checklistTitle: 'आवेदन चेकलिस्ट',
+      docsReady: 'तैयार',
+      copyChecklist: 'कॉपी करें',
+      copied: 'कॉपी किया गया',
+      shareChecklist: 'साझा करें',
+      compareAdd: 'तुलना करें',
+      compareAdded: 'चयनित',
+      compareTitle: 'सत्यापित योजनाओं की तुलना',
+      compareSubtitle: 'लाभ, पात्रता और आवश्यक दस्तावेज़ों की साथ-साथ तुलना करें।',
+      compareNow: 'तुलना देखें',
+      clearSelection: 'हटाएं',
+      maxCompareNote: 'अधिकतम 3 योजनाएं चुनें',
+      installApp: 'ऐप इंस्टॉल करें',
+      installIOS: 'iOS पर इंस्टॉल करें',
+      installIOSTitle: 'iPhone / iPad पर भाषासेतु इंस्टॉल करें',
+      installIOSStep1: 'Safari टूलबार में Share बटन पर टैप करें।',
+      installIOSStep2: 'नीचे स्क्रॉल करें और Add to Home Screen चुनें।',
+      offlineBanner: 'ऑफ़लाइन मोड — कैश्ड सत्यापित योजनाएं दिखाई जा रही हैं।',
+      close: 'बंद करें',
+    },
   },
   kn: {
     brand: {
@@ -678,6 +762,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       standardText: 'ಸಾಮಾನ್ಯ ಅಕ್ಷರ ಗಾತ್ರ',
       largeText: 'ದೊಡ್ಡ ಅಕ್ಷರ ಗಾತ್ರ',
       contrastMode: 'ಹೆಚ್ಚಿನ ಕಾಂಟ್ರಾಸ್ಟ್ ಮೋಡ್',
+      darkMode: 'ಡಾರ್ಕ್ ಮೋಡ್',
+      lightMode: 'ಲೈಟ್ ಮೋಡ್',
     },
     onboarding: {
       welcomeTitle: 'ಭಾಷಾಸೇತುಗೆ ಸ್ವಾಗತ',
@@ -868,6 +954,32 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       nationalPortal: 'ರಾಷ್ಟ್ರೀಯ ಪೋರ್ಟಲ್ (india.gov.in)',
       digitalIndia: 'ಡಿಜಿಟಲ್ ಇಂಡಿಯಾ',
       privacyLink: 'ಗೌಪ್ಯತೆ ಮತ್ತು ಹಕ್ಕು ನಿರಾಕರಣೆ',
+    },
+    enhancements: {
+      voiceStart: 'ಮಾತನಾಡಿ ಕೇಳಿ',
+      voiceListening: 'ಆಲಿಸುತ್ತಿದೆ...',
+      listen: 'ಆಲಿಸಿ',
+      stopListening: 'ನಿಲ್ಲಿಸಿ',
+      checklistBtn: 'ಚೆಕ್‌ಲಿಸ್ಟ್ ಮತ್ತು ಪ್ರಿಂಟ್',
+      checklistTitle: 'ಅರ್ಜಿ ಚೆಕ್‌ಲಿಸ್ಟ್',
+      docsReady: 'ಸಿದ್ಧ',
+      copyChecklist: 'ನಕಲಿಸಿ',
+      copied: 'ನಕಲಿಸಲಾಗಿದೆ',
+      shareChecklist: 'ಹಂಚಿಕೊಳ್ಳಿ',
+      compareAdd: 'ಹೋಲಿಸಿ',
+      compareAdded: 'ಆಯ್ಕೆಯಾಗಿದೆ',
+      compareTitle: 'ಪರಿಶೀಲಿಸಿದ ಯೋಜನೆಗಳ ಹೋಲಿಕೆ',
+      compareSubtitle: 'ಪ್ರಯೋಜನಗಳು, ಅರ್ಹತೆ ಮತ್ತು ಅಗತ್ಯ ದಾಖಲೆಗಳನ್ನು ಅಕ್ಕಪಕ್ಕ ಹೋಲಿಸಿ.',
+      compareNow: 'ಯೋಜನೆಗಳನ್ನು ಹೋಲಿಸಿ',
+      clearSelection: 'ತೆರವುಗೊಳಿಸಿ',
+      maxCompareNote: 'ಗರಿಷ್ಠ 3 ಯೋಜನೆಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+      installApp: 'ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್',
+      installIOS: 'iOS ನಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್',
+      installIOSTitle: 'iPhone / iPad ನಲ್ಲಿ ಭಾಷಾಸೇತು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ',
+      installIOSStep1: 'Safari ಟೂಲ್‌ಬಾರ್‌ನಲ್ಲಿ Share ಬಟನ್ ಟ್ಯಾಪ್ ಮಾಡಿ.',
+      installIOSStep2: 'ಕೆಳಗೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ Add to Home Screen ಟ್ಯಾಪ್ ಮಾಡಿ.',
+      offlineBanner: 'ಆಫ್‌ಲೈನ್ ಮೋಡ್ — ಕ್ಯಾಶ್ ಮಾಡಿದ ಯೋಜನೆಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ.',
+      close: 'ಮುಚ್ಚಿ',
     },
   },
 };

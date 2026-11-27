@@ -13,15 +13,20 @@ import {
   Bookmark,
   BookmarkCheck,
   CheckCircle2,
+  ClipboardList,
   ExternalLink,
   FileText,
   Filter,
   MessageSquareText,
   RotateCcw,
+  Scale,
   Search,
   ShieldCheck,
+  X,
 } from 'lucide-react';
 import { SchemeCard } from '../components/SchemeCard.tsx';
+import { SchemeChecklistModal } from '../components/SchemeChecklistModal.tsx';
+import { SchemeComparisonModal } from '../components/SchemeComparisonModal.tsx';
 import { APP_CONFIG } from '../config/appConfig.ts';
 import { useApp } from '../context/AppContext.tsx';
 import { SCHEME_CATEGORIES, VERIFIED_SCHEMES } from '../data/verifiedSchemes.ts';
@@ -61,6 +66,9 @@ export const ExploreSchemesScreen: React.FC = () => {
   const [schemes, setSchemes] = useState<GovernmentScheme[]>(VERIFIED_SCHEMES);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [showChecklistModal, setShowChecklistModal] = useState(false);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [showCompareModal, setShowCompareModal] = useState(false);
 
   useEffect(() => {
     if (globalSearchQuery !== queryText) {
@@ -110,6 +118,26 @@ export const ExploreSchemesScreen: React.FC = () => {
         : null,
     [selectedSchemeId, schemes]
   );
+
+  const comparedSchemes = useMemo(
+    () =>
+      compareIds
+        .map((id) => VERIFIED_SCHEMES.find((s) => s.id === id) || schemes.find((s) => s.id === id))
+        .filter((s): s is GovernmentScheme => Boolean(s)),
+    [compareIds, schemes]
+  );
+
+  const handleToggleCompare = (schemeId: string) => {
+    setCompareIds((prev) => {
+      if (prev.includes(schemeId)) {
+        return prev.filter((id) => id !== schemeId);
+      }
+      if (prev.length >= 3) {
+        return [...prev.slice(1), schemeId];
+      }
+      return [...prev, schemeId];
+    });
+  };
 
   const handleResetFilters = () => {
     setQueryText('');
@@ -178,6 +206,15 @@ export const ExploreSchemesScreen: React.FC = () => {
                   <Bookmark className="w-4 h-4" />
                 )}
                 <span>{bookmarked ? t.schemes.bookmarked : t.schemes.bookmark}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowChecklistModal(true)}
+                className="px-4 py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+              >
+                <ClipboardList className="w-4 h-4 text-primary" />
+                <span>{t.enhancements.checklistBtn}</span>
               </button>
 
               <button
@@ -327,6 +364,13 @@ export const ExploreSchemesScreen: React.FC = () => {
             </section>
           </aside>
         </div>
+
+        {showChecklistModal && (
+          <SchemeChecklistModal
+            scheme={selectedScheme}
+            onClose={() => setShowChecklistModal(false)}
+          />
+        )}
       </div>
     );
   }
@@ -482,9 +526,75 @@ export const ExploreSchemesScreen: React.FC = () => {
               key={scheme.id}
               scheme={scheme}
               onSelect={(schemeId) => setSelectedSchemeId(schemeId)}
+              isCompared={compareIds.includes(scheme.id)}
+              onToggleCompare={handleToggleCompare}
             />
           ))}
         </div>
+      )}
+
+      {/* Floating Side-by-Side Comparison Tray */}
+      {comparedSchemes.length > 0 && (
+        <div className="fixed bottom-16 md:bottom-5 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl bg-surface-container-lowest/95 backdrop-blur-lg border border-primary/40 shadow-2xl rounded-2xl p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary">
+              <Scale className="w-4 h-4" />
+              <span className="tabular-nums">
+                {comparedSchemes.length}/3
+              </span>
+            </span>
+            {comparedSchemes.map((s) => (
+              <span
+                key={s.id}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low text-xs font-medium text-on-surface max-w-[175px]"
+              >
+                <span className="truncate">{s.name[language]}</span>
+                <button
+                  type="button"
+                  aria-label="Remove"
+                  onClick={() => handleToggleCompare(s.id)}
+                  className="text-on-surface-variant hover:text-error cursor-pointer shrink-0"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              </span>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0 justify-end">
+            <button
+              type="button"
+              onClick={() => setCompareIds([])}
+              className="px-3 py-1.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-on-surface-variant cursor-pointer"
+            >
+              {t.enhancements.clearSelection}
+            </button>
+            <button
+              type="button"
+              disabled={comparedSchemes.length < 2}
+              onClick={() => setShowCompareModal(true)}
+              className="px-4 py-1.5 rounded-xl bg-primary text-on-primary hover:bg-primary-container disabled:opacity-50 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <Scale className="w-3.5 h-3.5" />
+              <span>
+                {t.enhancements.compareNow} ({comparedSchemes.length})
+              </span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showCompareModal && (
+        <SchemeComparisonModal
+          schemes={comparedSchemes}
+          onRemoveScheme={(id) => {
+            const next = compareIds.filter((x) => x !== id);
+            setCompareIds(next);
+            if (next.length === 0) setShowCompareModal(false);
+          }}
+          onOpenScheme={(id) => setSelectedSchemeId(id)}
+          onClose={() => setShowCompareModal(false)}
+        />
       )}
     </div>
   );

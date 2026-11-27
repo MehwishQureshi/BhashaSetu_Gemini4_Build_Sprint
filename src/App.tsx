@@ -11,6 +11,7 @@ import { AuthOnboardingModal } from './components/AuthOnboardingModal.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import { Footer } from './components/Footer.tsx';
 import { Header } from './components/Header.tsx';
+import { OfflineIndicator } from './components/PWAInstallButton.tsx';
 import { AppProvider, useApp } from './context/AppContext.tsx';
 import { AskBhashaSetuScreen } from './screens/AskBhashaSetuScreen.tsx';
 import { DocumentAnalyserScreen } from './screens/DocumentAnalyserScreen.tsx';
@@ -51,6 +52,7 @@ const BhashaSetuShell: React.FC = () => {
       </main>
       <Footer />
       <AuthOnboardingModal />
+      <OfflineIndicator />
     </div>
   );
 };

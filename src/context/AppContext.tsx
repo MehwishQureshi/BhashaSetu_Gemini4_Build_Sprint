@@ -61,10 +61,13 @@ interface AppContextValue {
   continueAsGuest: () => Promise<void>;
   signOutUser: () => Promise<void>;
 
-  // Localization & Accessibility
+  // Localization, Theme & Accessibility
   language: Language;
   setLanguage: (lang: Language) => void;
   t: TranslationDictionary;
+  themeMode: 'light' | 'dark';
+  setThemeMode: (mode: 'light' | 'dark') => void;
+  toggleThemeMode: () => void;
   largeText: boolean;
   setLargeText: (enabled: boolean) => void;
   highContrast: boolean;
@@ -102,6 +105,7 @@ const LOCAL_PREFS_KEY = 'bhashasetu_prefs_v1';
 
 interface StoredLocalPrefs {
   language?: Language;
+  themeMode?: 'light' | 'dark';
   largeText?: boolean;
   highContrast?: boolean;
   state?: string;
@@ -155,6 +159,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [showAuthModal, setShowAuthModal] = useState<boolean>(false);
 
   const [language, setLanguageState] = useState<Language>(initialPrefs.language || 'en');
+  const [themeMode, setThemeModeState] = useState<'light' | 'dark'>(() => {
+    if (initialPrefs.themeMode === 'dark' || initialPrefs.themeMode === 'light') {
+      return initialPrefs.themeMode;
+    }
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
+      return 'dark';
+    }
+    return 'light';
+  });
   const [largeText, setLargeTextState] = useState<boolean>(Boolean(initialPrefs.largeText));
   const [highContrast, setHighContrastState] = useState<boolean>(Boolean(initialPrefs.highContrast));
 
@@ -170,12 +183,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [assessments, setAssessments] = useState<SavedEligibilityAssessmentRecord[]>([]);
   const [conversations, setConversations] = useState<ChatConversationRecord[]>([]);
 
-  // Apply HTML accessibility classes and document language
+  // Apply HTML accessibility classes, theme mode, theme-color meta, and document language
   useEffect(() => {
     document.documentElement.lang = language;
+    document.documentElement.classList.toggle('theme-dark', themeMode === 'dark');
     document.documentElement.classList.toggle('a11y-large-text', largeText);
     document.documentElement.classList.toggle('a11y-high-contrast', highContrast);
-  }, [language, largeText, highContrast]);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', themeMode === 'dark' ? '#0b1220' : '#00685f');
+    }
+  }, [language, themeMode, largeText, highContrast]);
 
   // Listen to Firebase Auth state changes
   useEffect(() => {
@@ -255,6 +273,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     },
     [firebaseUser]
   );
+
+  const setThemeMode = useCallback((mode: 'light' | 'dark') => {
+    setThemeModeState(mode);
+    const existing = readLocalPrefs();
+    writeLocalPrefs({ ...existing, themeMode: mode });
+  }, []);
+
+  const toggleThemeMode = useCallback(() => {
+    setThemeModeState((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      const existing = readLocalPrefs();
+      writeLocalPrefs({ ...existing, themeMode: next });
+      return next;
+    });
+  }, []);
 
   const setHighContrast = useCallback(
     (enabled: boolean) => {
@@ -504,6 +537,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     language,
     setLanguage,
     t: TRANSLATIONS[language],
+    themeMode,
+    setThemeMode,
+    toggleThemeMode,
     largeText,
     setLargeText,
     highContrast,

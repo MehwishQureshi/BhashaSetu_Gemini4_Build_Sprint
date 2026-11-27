@@ -100,3 +100,28 @@ test('Document extraction parser handles fenced JSON and clamps oversized or nul
     assert.equal(validated.data.plainLanguageExplanation.length, 3800);
   }
 });
+
+test('Expanded state coverage includes verified Maharashtra, Tamil Nadu, and Uttar Pradesh schemes', () => {
+  const mhSchemes = searchVerifiedSchemes({ state: 'MH' });
+  assert.ok(mhSchemes.some((s) => s.id === 'maharashtra-ladki-bahin'));
+  assert.ok(mhSchemes.some((s) => s.id === 'maharashtra-mjpjay'));
+
+  const tnSchemes = searchVerifiedSchemes({ state: 'TN' });
+  assert.ok(tnSchemes.some((s) => s.id === 'tamilnadu-kalaignar-magalir'));
+
+  const upSchemes = searchVerifiedSchemes({ state: 'UP' });
+  assert.ok(upSchemes.some((s) => s.id === 'up-kanya-sumangala'));
+
+  const mhEval = evaluateDeterministicEligibility({
+    state: 'MH',
+    ageBracket: '26-35',
+    occupation: 'homemaker',
+    incomeBracket: 'under_1_5L',
+    socialCategories: ['FemaleHeaded'],
+    language: 'en',
+  });
+  const mhEligible = new Set(mhEval.potentiallyEligible.map((r) => r.schemeId));
+  assert.ok(mhEligible.has('maharashtra-ladki-bahin'));
+  assert.ok(mhEligible.has('maharashtra-mjpjay'));
+});
+

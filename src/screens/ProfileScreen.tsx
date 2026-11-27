@@ -15,10 +15,13 @@ import {
   ClipboardCheck,
   LogIn,
   LogOut,
+  Moon,
   Save,
   ShieldCheck,
+  Sun,
   User,
 } from 'lucide-react';
+import { PWAInstallButton } from '../components/PWAInstallButton.tsx';
 import { APP_CONFIG } from '../config/appConfig.ts';
 import { useApp } from '../context/AppContext.tsx';
 import { VERIFIED_SCHEMES } from '../data/verifiedSchemes.ts';
@@ -33,6 +36,8 @@ export const ProfileScreen: React.FC = () => {
     setLargeText,
     highContrast,
     setHighContrast,
+    themeMode,
+    setThemeMode,
     t,
     updatePreferences,
     bookmarks,
@@ -89,7 +94,8 @@ export const ProfileScreen: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <PWAInstallButton />
           {isGuest ? (
             <button
               type="button"
@@ -220,6 +226,22 @@ export const ProfileScreen: React.FC = () => {
                 type="checkbox"
                 checked={highContrast}
                 onChange={(e) => setHighContrast(e.target.checked)}
+                className="w-4 h-4 accent-primary cursor-pointer"
+              />
+            </label>
+            <label className="flex items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low cursor-pointer">
+              <span className="text-sm font-medium text-on-surface inline-flex items-center gap-2">
+                {themeMode === 'dark' ? (
+                  <Moon className="w-4 h-4 text-primary" />
+                ) : (
+                  <Sun className="w-4 h-4 text-primary" />
+                )}
+                <span>{t.accessibility.darkMode}</span>
+              </span>
+              <input
+                type="checkbox"
+                checked={themeMode === 'dark'}
+                onChange={(e) => setThemeMode(e.target.checked ? 'dark' : 'light')}
                 className="w-4 h-4 accent-primary cursor-pointer"
               />
             </label>

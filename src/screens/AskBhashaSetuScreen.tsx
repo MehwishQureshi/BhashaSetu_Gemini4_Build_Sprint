@@ -14,12 +14,17 @@ import {
   Loader2,
   MessageSquarePlus,
   MessageSquareText,
+  Mic,
+  MicOff,
   Send,
   ShieldCheck,
   Sparkles,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
 import { VERIFIED_SCHEMES } from '../data/verifiedSchemes.ts';
+import { useSpeechTools } from '../hooks/useSpeechTools.ts';
 import { apiClient } from '../services/apiClient.ts';
 import {
   appendChatMessageRecord,
@@ -66,6 +71,18 @@ export const AskBhashaSetuScreen: React.FC = () => {
   const [inputText, setInputText] = useState('');
   const [sending, setSending] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const {
+    canRecognize,
+    canSpeak,
+    isListening,
+    speechError,
+    speakingId,
+    startListening,
+    stopListening,
+    toggleSpeak,
+    stopSpeaking,
+  } = useSpeechTools(language);
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
@@ -184,6 +201,8 @@ export const AskBhashaSetuScreen: React.FC = () => {
   }, [pendingChatPrompt]);
 
   const handleNewConversation = () => {
+    stopSpeaking();
+    stopListening();
     setActiveConversationId(null);
     setMessages([]);
     setErrorMsg(null);
@@ -298,11 +317,32 @@ export const AskBhashaSetuScreen: React.FC = () => {
                   <div
                     className={`max-w-[90%] sm:max-w-[82%] rounded-2xl px-4 py-3.5 text-sm sm:text-base whitespace-pre-wrap leading-relaxed ${
                       isUser
-                        ? 'bg-[#F4EFEB] text-on-surface rounded-br-md'
-                        : 'bg-[#F0FDFA] text-[#115E59] border border-[#CCFBF1] rounded-bl-md'
+                        ? 'bhashasetu-user-surface rounded-br-md'
+                        : 'bhashasetu-ai-surface rounded-bl-md'
                     }`}
                   >
-                    {msg.content}
+                    <div>{msg.content}</div>
+                    {!isUser && canSpeak && (
+                      <div className="mt-2 pt-2 border-t border-outline-variant/25 flex items-center justify-end">
+                        <button
+                          type="button"
+                          onClick={() => toggleSpeak(msg.id, msg.content, msg.language || language)}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline cursor-pointer"
+                        >
+                          {speakingId === msg.id ? (
+                            <>
+                              <VolumeX className="w-3.5 h-3.5" />
+                              <span>{t.enhancements.stopListening}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Volume2 className="w-3.5 h-3.5" />
+                              <span>{t.enhancements.listen}</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    )}
                   </div>
 
                   {/* Verified Scheme Citations */}
@@ -391,10 +431,20 @@ export const AskBhashaSetuScreen: React.FC = () => {
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            stopListening();
             void sendMessage(inputText);
           }}
           className="p-4 border-t border-outline-variant/25 bg-surface-container-lowest flex flex-col gap-2"
         >
+          {isListening && (
+            <div className="text-xs font-semibold text-primary flex items-center gap-2 px-1">
+              <span className="w-2 h-2 rounded-full bg-error animate-pulse" />
+              <span>{t.enhancements.voiceListening}</span>
+            </div>
+          )}
+          {speechError && (
+            <div className="text-xs text-error px-1">{speechError}</div>
+          )}
           <div className="flex items-center gap-2">
             <input
               type="text"
@@ -405,6 +455,23 @@ export const AskBhashaSetuScreen: React.FC = () => {
               placeholder={t.chat.inputPlaceholder}
               className="flex-1 h-12 px-4 rounded-xl bg-surface-container-low border border-outline-variant/50 text-sm sm:text-base text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:border-primary"
             />
+            {canRecognize && (
+              <button
+                type="button"
+                disabled={sending}
+                onClick={() => startListening((transcript) => setInputText(transcript))}
+                title={isListening ? t.enhancements.stopListening : t.enhancements.voiceStart}
+                aria-label={isListening ? t.enhancements.stopListening : t.enhancements.voiceStart}
+                aria-pressed={isListening}
+                className={`h-12 px-3.5 rounded-xl font-semibold text-sm inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
+                  isListening
+                    ? 'bg-error text-on-error'
+                    : 'bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant/40'
+                }`}
+              >
+                {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+              </button>
+            )}
             <button
               type="submit"
               disabled={sending || !inputText.trim()}

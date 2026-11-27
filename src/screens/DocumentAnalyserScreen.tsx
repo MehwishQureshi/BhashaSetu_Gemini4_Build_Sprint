@@ -18,14 +18,19 @@ import {
   FolderOpen,
   HelpCircle,
   Loader2,
+  Mic,
+  MicOff,
   Send,
   ShieldAlert,
   Sparkles,
   Trash2,
   UploadCloud,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { APP_CONFIG } from '../config/appConfig.ts';
 import { useApp } from '../context/AppContext.tsx';
+import { useSpeechTools } from '../hooks/useSpeechTools.ts';
 import { apiClient } from '../services/apiClient.ts';
 import type { SavedDocumentRecord } from '../types/index.ts';
 
@@ -63,6 +68,16 @@ export const DocumentAnalyserScreen: React.FC<DocumentAnalyserScreenProps> = ({ 
   const [followUpLoading, setFollowUpLoading] = useState(false);
   const [followUpError, setFollowUpError] = useState<string | null>(null);
   const [followUps, setFollowUps] = useState<FollowUpTurn[]>([]);
+
+  const {
+    canRecognize,
+    canSpeak,
+    isListening,
+    speakingId,
+    startListening,
+    stopListening,
+    toggleSpeak,
+  } = useSpeechTools(language);
 
   const displayedDoc =
     activeDoc && documents.some((d) => d.id === activeDoc.id)
@@ -359,9 +374,30 @@ export const DocumentAnalyserScreen: React.FC<DocumentAnalyserScreenProps> = ({ 
 
                   {/* Summary */}
                   <div className="flex flex-col gap-2">
-                    <h3 className="font-display text-base font-semibold text-on-surface">
-                      {t.documents.summaryTitle}
-                    </h3>
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-display text-base font-semibold text-on-surface">
+                        {t.documents.summaryTitle}
+                      </h3>
+                      {canSpeak && displayedDoc.summary && (
+                        <button
+                          type="button"
+                          onClick={() => toggleSpeak(`doc_summary_${displayedDoc.id}`, displayedDoc.summary)}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-primary transition-colors cursor-pointer"
+                        >
+                          {speakingId === `doc_summary_${displayedDoc.id}` ? (
+                            <>
+                              <VolumeX className="w-3.5 h-3.5" />
+                              <span>{t.enhancements.stopListening}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Volume2 className="w-3.5 h-3.5" />
+                              <span>{t.enhancements.listen}</span>
+                            </>
+                          )}
+                        </button>
+                      )}
+                    </div>
                     <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
                       {displayedDoc.summary}
                     </p>
@@ -442,14 +478,43 @@ export const DocumentAnalyserScreen: React.FC<DocumentAnalyserScreenProps> = ({ 
                   </div>
 
                   {/* Section B: AI Plain-Language Interpretation & Next Steps */}
-                  <div className="p-5 rounded-2xl bg-[#F0FDFA] border border-[#CCFBF1] flex flex-col gap-3">
-                    <div className="flex items-center gap-2 text-sm font-bold text-[#115E59]">
-                      <Sparkles className="w-4 h-4 text-primary" />
-                      <span>{t.documents.aiGuidanceTitle}</span>
+                  <div className="p-5 rounded-2xl bhashasetu-ai-surface flex flex-col gap-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-sm font-bold">
+                        <Sparkles className="w-4 h-4 text-primary" />
+                        <span>{t.documents.aiGuidanceTitle}</span>
+                      </div>
+                      {canSpeak && displayedDoc.plainLanguageExplanation && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            toggleSpeak(
+                              `doc_explain_${displayedDoc.id}`,
+                              [
+                                displayedDoc.plainLanguageExplanation,
+                                ...displayedDoc.actionableNextSteps,
+                              ].join('. ')
+                            )
+                          }
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest/80 hover:bg-surface-container-lowest text-xs font-semibold text-primary transition-colors cursor-pointer"
+                        >
+                          {speakingId === `doc_explain_${displayedDoc.id}` ? (
+                            <>
+                              <VolumeX className="w-3.5 h-3.5" />
+                              <span>{t.enhancements.stopListening}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Volume2 className="w-3.5 h-3.5" />
+                              <span>{t.enhancements.listen}</span>
+                            </>
+                          )}
+                        </button>
+                      )}
                     </div>
 
                     {displayedDoc.plainLanguageExplanation && (
-                      <p className="text-sm text-[#115E59] leading-relaxed">
+                      <p className="text-sm leading-relaxed">
                         {displayedDoc.plainLanguageExplanation}
                       </p>
                     )}
@@ -459,7 +524,7 @@ export const DocumentAnalyserScreen: React.FC<DocumentAnalyserScreenProps> = ({ 
                         <h4 className="text-xs font-semibold text-primary uppercase tracking-wider">
                           {t.documents.nextSteps}
                         </h4>
-                        <ol className="list-decimal pl-5 text-sm text-[#115E59] space-y-1">
+                        <ol className="list-decimal pl-5 text-sm space-y-1">
                           {displayedDoc.actionableNextSteps.map((step, idx) => (
                             <li key={idx}>{step}</li>
                           ))}
@@ -495,11 +560,32 @@ export const DocumentAnalyserScreen: React.FC<DocumentAnalyserScreenProps> = ({ 
                     <div className="flex flex-col gap-3">
                       {followUps.map((turn, idx) => (
                         <div key={idx} className="flex flex-col gap-1.5">
-                          <div className="self-end bg-[#F4EFEB] text-on-surface text-sm px-4 py-2.5 rounded-2xl max-w-[85%]">
+                          <div className="self-end bhashasetu-user-surface text-sm px-4 py-2.5 rounded-2xl max-w-[85%]">
                             {turn.question}
                           </div>
-                          <div className="self-start bg-[#F0FDFA] text-[#115E59] border border-[#CCFBF1] text-sm px-4 py-3 rounded-2xl max-w-[90%] whitespace-pre-wrap leading-relaxed">
-                            {turn.answer}
+                          <div className="self-start bhashasetu-ai-surface text-sm px-4 py-3 rounded-2xl max-w-[90%] whitespace-pre-wrap leading-relaxed">
+                            <div>{turn.answer}</div>
+                            {canSpeak && (
+                              <div className="mt-1.5 pt-1.5 border-t border-outline-variant/25 flex justify-end">
+                                <button
+                                  type="button"
+                                  onClick={() => toggleSpeak(`doc_fu_${idx}`, turn.answer)}
+                                  className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline cursor-pointer"
+                                >
+                                  {speakingId === `doc_fu_${idx}` ? (
+                                    <>
+                                      <VolumeX className="w-3.5 h-3.5" />
+                                      <span>{t.enhancements.stopListening}</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Volume2 className="w-3.5 h-3.5" />
+                                      <span>{t.enhancements.listen}</span>
+                                    </>
+                                  )}
+                                </button>
+                              </div>
+                            )}
                           </div>
                         </div>
                       ))}
@@ -512,7 +598,13 @@ export const DocumentAnalyserScreen: React.FC<DocumentAnalyserScreenProps> = ({ 
                     </div>
                   )}
 
-                  <form onSubmit={(e) => void handleAskFollowUp(e)} className="flex items-center gap-2">
+                  <form
+                    onSubmit={(e) => {
+                      stopListening();
+                      void handleAskFollowUp(e);
+                    }}
+                    className="flex items-center gap-2"
+                  >
                     <input
                       type="text"
                       value={followUpInput}
@@ -522,6 +614,22 @@ export const DocumentAnalyserScreen: React.FC<DocumentAnalyserScreenProps> = ({ 
                       placeholder={t.documents.followUpPlaceholder}
                       className="flex-1 h-11 px-4 rounded-xl bg-surface-container-low border border-outline-variant/50 text-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:border-primary"
                     />
+                    {canRecognize && (
+                      <button
+                        type="button"
+                        disabled={followUpLoading}
+                        onClick={() => startListening((transcript) => setFollowUpInput(transcript))}
+                        title={isListening ? t.enhancements.stopListening : t.enhancements.voiceStart}
+                        aria-label={isListening ? t.enhancements.stopListening : t.enhancements.voiceStart}
+                        className={`h-11 px-3 rounded-xl inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
+                          isListening
+                            ? 'bg-error text-on-error'
+                            : 'bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant/40'
+                        }`}
+                      >
+                        {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                      </button>
+                    )}
                     <button
                       type="submit"
                       disabled={followUpLoading || !followUpInput.trim()}

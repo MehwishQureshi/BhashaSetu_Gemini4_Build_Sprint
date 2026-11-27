@@ -7,16 +7,23 @@
  */
 
 import React from 'react';
-import { ArrowRight, Bookmark, BookmarkCheck, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Bookmark, BookmarkCheck, Scale, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
 import type { GovernmentScheme } from '../types/index.ts';
 
 interface SchemeCardProps {
   scheme: GovernmentScheme;
   onSelect: (schemeId: string) => void;
+  isCompared?: boolean;
+  onToggleCompare?: (schemeId: string) => void;
 }
 
-export const SchemeCard: React.FC<SchemeCardProps> = ({ scheme, onSelect }) => {
+export const SchemeCard: React.FC<SchemeCardProps> = ({
+  scheme,
+  onSelect,
+  isCompared = false,
+  onToggleCompare,
+}) => {
   const { language, t, isSchemeBookmarked, toggleBookmark } = useApp();
   const bookmarked = isSchemeBookmarked(scheme.id);
 
@@ -28,7 +35,13 @@ export const SchemeCard: React.FC<SchemeCardProps> = ({ scheme, onSelect }) => {
         : t.schemes.joint;
 
   return (
-    <article className="bg-surface-container-lowest rounded-2xl p-5 shadow-[0_1px_4px_rgba(15,23,42,0.05)] border border-outline-variant/30 hover:border-primary/40 hover:shadow-md transition-all flex flex-col justify-between gap-4">
+    <article
+      className={`bg-surface-container-lowest rounded-2xl p-5 shadow-[0_1px_4px_rgba(15,23,42,0.05)] border transition-all flex flex-col justify-between gap-4 ${
+        isCompared
+          ? 'border-primary ring-1 ring-primary/35 shadow-md'
+          : 'border-outline-variant/30 hover:border-primary/40 hover:shadow-md'
+      }`}
+    >
       <div className="flex flex-col gap-2">
         <div className="flex items-start justify-between gap-2">
           <div className="text-xs font-medium text-on-surface-variant flex flex-wrap items-center gap-1.5">
@@ -38,21 +51,42 @@ export const SchemeCard: React.FC<SchemeCardProps> = ({ scheme, onSelect }) => {
             <span aria-hidden="true">·</span>
             <span>{scheme.category}</span>
           </div>
-          <button
-            type="button"
-            aria-label={bookmarked ? t.schemes.bookmarked : t.schemes.bookmark}
-            onClick={(e) => {
-              e.stopPropagation();
-              void toggleBookmark(scheme);
-            }}
-            className={`p-1.5 rounded-lg transition-colors shrink-0 cursor-pointer ${
-              bookmarked
-                ? 'bg-primary-fixed/70 text-on-primary-fixed'
-                : 'bg-surface-container-low text-on-surface-variant hover:text-primary'
-            }`}
-          >
-            {bookmarked ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
-          </button>
+          <div className="flex items-center gap-1 shrink-0">
+            {onToggleCompare && (
+              <button
+                type="button"
+                aria-pressed={isCompared}
+                title={isCompared ? t.enhancements.compareAdded : t.enhancements.compareAdd}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleCompare(scheme.id);
+                }}
+                className={`px-2 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${
+                  isCompared
+                    ? 'bg-primary text-on-primary'
+                    : 'bg-surface-container-low text-on-surface-variant hover:text-primary'
+                }`}
+              >
+                <Scale className="w-3.5 h-3.5" />
+                <span>{isCompared ? t.enhancements.compareAdded : t.enhancements.compareAdd}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              aria-label={bookmarked ? t.schemes.bookmarked : t.schemes.bookmark}
+              onClick={(e) => {
+                e.stopPropagation();
+                void toggleBookmark(scheme);
+              }}
+              className={`p-1.5 rounded-lg transition-colors shrink-0 cursor-pointer ${
+                bookmarked
+                  ? 'bg-primary-fixed/70 text-on-primary-fixed'
+                  : 'bg-surface-container-low text-on-surface-variant hover:text-primary'
+              }`}
+            >
+              {bookmarked ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
 
         <h3 className="font-display text-lg font-semibold text-on-surface leading-snug">

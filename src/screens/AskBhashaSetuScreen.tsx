@@ -25,6 +25,7 @@ import {
 import { useApp } from '../context/AppContext.tsx';
 import { VERIFIED_SCHEMES } from '../data/verifiedSchemes.ts';
 import { useSpeechTools } from '../hooks/useSpeechTools.ts';
+import { pickLocalized } from '../i18n/localize.ts';
 import { apiClient } from '../services/apiClient.ts';
 import {
   appendChatMessageRecord,
@@ -51,6 +52,30 @@ const STARTER_PROMPTS: Record<Language, string[]> = {
     'ಗೃಹ ಲಕ್ಷ್ಮಿ ಯೋಜನೆಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಬೇಕಾಗುವ ದಾಖಲೆಗಳು ಯಾವುವು?',
     'Karnataka Yuva Nidhi yojana yaarige sigutte?',
     'ಆಯುಷ್ಮಾನ್ ಭಾರತ್ ಆರೋಗ್ಯ ಕಾರ್ಡ್ ಪಡೆಯುವುದು ಹೇಗೆ?',
+  ],
+  ta: [
+    'தமிழ்நாட்டில் கலைஞர் மகளிர் உரிமைத் தொகை திட்டத்திற்கான தகுதி என்ன?',
+    'ஆயுஷ்மான் பாரத் மருத்துவக் காப்பீட்டுக்கு என்ன ஆவணங்கள் தேவை?',
+    'PM-KISAN விவசாய உதவித்தொகைக்கு எப்படி விண்ணப்பிப்பது?',
+    'PM Surya Ghar சூரிய மின்சக்தி மானியம் எவ்வாறு கிடைக்கும்?',
+  ],
+  te: [
+    'తెలంగాణలో రైతు భరోసా / రైతు బంధు పథకానికి అర్హత ఏమిటి?',
+    'ఆయుష్మాన్ భారత్ ఆరోగ్య కార్డు పొందడానికి ఏ పత్రాలు అవసరం?',
+    'PM-KISAN మరియు పంట బీమా (PMFBY) ప్రయోజనాలు ఏమిటి?',
+    'PM సూర్య ఘర్ సోలార్ సబ్సిడీకి ఎలా దరఖాస్తు చేయాలి?',
+  ],
+  mr: [
+    'महाराष्ट्रात मुख्यमंत्री माझी लाडकी बहीण योजनेची पात्रता व कागदपत्रे काय आहेत?',
+    'महात्मा ज्योतिराव फुले जन आरोग्य योजनेतून (MJPJAY) किती उपचार कवच मिळते?',
+    'शेतकऱ्यांसाठी पीएम-किसान आणि पीक विमा योजनेची माहिती द्या.',
+    'पीएम सूर्य घर सोलर सबसिडीसाठी अर्ज कसा करावा?',
+  ],
+  bn: [
+    'পশ্চিমবঙ্গে লক্ষ্মীর ভাণ্ডার প্রকল্পের যোগ্যতা ও প্রয়োজনীয় নথি কী কী?',
+    'আয়ুষ্মান ভারত স্বাস্থ্য বিমা কার্ডের জন্য কোন কোন নথি লাগে?',
+    'ক্ষুদ্র কৃষকদের জন্য পিএম-কিসান ও ফসল বিমা প্রকল্প কীভাবে কাজ করে?',
+    'পিএম সূর্য ঘর সোলার সাবসিডি পাওয়ার নিয়ম কী?',
   ],
 };
 
@@ -290,7 +315,7 @@ export const AskBhashaSetuScreen: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-2xl">
-                {STARTER_PROMPTS[language].map((prompt, idx) => (
+                {(STARTER_PROMPTS[language] || STARTER_PROMPTS.en).map((prompt, idx) => (
                   <button
                     key={idx}
                     type="button"
@@ -358,10 +383,10 @@ export const AskBhashaSetuScreen: React.FC = () => {
                             className="p-3 rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col gap-1.5"
                           >
                             <span className="text-xs font-semibold text-on-surface">
-                              {scheme.name[language]}
+                              {pickLocalized(scheme.name, language)}
                             </span>
                             <span className="text-[11px] text-on-surface-variant line-clamp-2">
-                              {scheme.shortBenefit[language]}
+                              {pickLocalized(scheme.shortBenefit, language)}
                             </span>
                             <div className="flex items-center justify-between pt-1">
                               <button

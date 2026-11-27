@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
+import { pickLocalized } from '../i18n/localize.ts';
 import type { GovernmentScheme } from '../types/index.ts';
 
 interface SchemeChecklistModalProps {
@@ -44,17 +45,17 @@ export const SchemeChecklistModal: React.FC<SchemeChecklistModalProps> = ({ sche
 
   const buildShareText = (): string => {
     const docLines = scheme.requiredDocuments
-      .map((d, idx) => `${checkedDocs[idx] ? '[x]' : '[ ]'} ${d[language]}`)
+      .map((d, idx) => `${checkedDocs[idx] ? '[x]' : '[ ]'} ${pickLocalized(d, language)}`)
       .join('\n');
     const stepLines = scheme.applicationSteps
-      .map((s, idx) => `${idx + 1}. ${s[language]}`)
+      .map((s, idx) => `${idx + 1}. ${pickLocalized(s, language)}`)
       .join('\n');
 
     return [
-      `${scheme.name[language]} — ${t.enhancements.checklistTitle}`,
+      `${pickLocalized(scheme.name, language)} — ${t.enhancements.checklistTitle}`,
       `${scheme.ministryOrDepartment}`,
       '',
-      `${t.schemes.benefits}: ${scheme.shortBenefit[language]}`,
+      `${t.schemes.benefits}: ${pickLocalized(scheme.shortBenefit, language)}`,
       '',
       `${t.schemes.requiredDocuments}:`,
       docLines,
@@ -82,7 +83,7 @@ export const SchemeChecklistModal: React.FC<SchemeChecklistModalProps> = ({ sche
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
         await navigator.share({
-          title: scheme.name[language],
+          title: pickLocalized(scheme.name, language),
           text,
           url: scheme.officialApplicationUrl,
         });
@@ -111,7 +112,7 @@ export const SchemeChecklistModal: React.FC<SchemeChecklistModalProps> = ({ sche
               id="checklist-modal-title"
               className="font-display text-xl sm:text-2xl font-bold text-on-surface"
             >
-              {scheme.name[language]}
+              {pickLocalized(scheme.name, language)}
             </h2>
             <span className="text-xs text-on-surface-variant">{scheme.ministryOrDepartment}</span>
           </div>
@@ -158,7 +159,7 @@ export const SchemeChecklistModal: React.FC<SchemeChecklistModalProps> = ({ sche
                   ) : (
                     <Square className="w-4 h-4 text-on-surface-variant shrink-0 mt-0.5" />
                   )}
-                  <span>{docItem[language]}</span>
+                  <span>{pickLocalized(docItem, language)}</span>
                 </button>
               );
             })}
@@ -172,7 +173,7 @@ export const SchemeChecklistModal: React.FC<SchemeChecklistModalProps> = ({ sche
           </h3>
           <ol className="list-decimal pl-5 text-sm text-on-surface-variant space-y-1.5">
             {scheme.applicationSteps.map((step, idx) => (
-              <li key={idx}>{step[language]}</li>
+              <li key={idx}>{pickLocalized(step, language)}</li>
             ))}
           </ol>
         </div>

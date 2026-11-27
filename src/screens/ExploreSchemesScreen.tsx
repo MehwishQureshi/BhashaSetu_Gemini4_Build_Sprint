@@ -30,8 +30,29 @@ import { SchemeComparisonModal } from '../components/SchemeComparisonModal.tsx';
 import { APP_CONFIG } from '../config/appConfig.ts';
 import { useApp } from '../context/AppContext.tsx';
 import { SCHEME_CATEGORIES, VERIFIED_SCHEMES } from '../data/verifiedSchemes.ts';
+import { pickLocalized } from '../i18n/localize.ts';
 import { apiClient } from '../services/apiClient.ts';
-import type { GovernmentScheme } from '../types/index.ts';
+import type { GovernmentScheme, Language } from '../types/index.ts';
+
+function buildAskSchemePrompt(scheme: GovernmentScheme, lang: Language): string {
+  const title = pickLocalized(scheme.name, lang);
+  switch (lang) {
+    case 'hi':
+      return `${title} योजना के लिए पात्रता, दस्तावेज़ और आवेदन प्रक्रिया सरल भाषा में समझाएं।`;
+    case 'kn':
+      return `${title} ಯೋಜನೆಯ ಅರ್ಹತೆ, ದಾಖಲೆಗಳು ಮತ್ತು ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನವನ್ನು ಸರಳವಾಗಿ ವಿವರಿಸಿ.`;
+    case 'ta':
+      return `${title} திட்டத்திற்கான தகுதி, தேவையான ஆவணங்கள் மற்றும் விண்ணப்பிக்கும் முறையை எளிமையாக விளக்கவும்.`;
+    case 'te':
+      return `${title} పథకానికి అర్హత, అవసరమైన పత్రాలు మరియు దరఖాస్తు విధానాన్ని సులభంగా వివరించండి.`;
+    case 'mr':
+      return `${title} योजनेची पात्रता, आवश्यक कागदपत्रे आणि अर्ज प्रक्रिया सोप्या भाषेत समजावून सांगा.`;
+    case 'bn':
+      return `${title} প্রকল্পের যোগ্যতা, প্রয়োজনীয় নথি এবং আবেদন প্রক্রিয়া সহজ ভাষায় বুঝিয়ে বলুন।`;
+    default:
+      return `Explain eligibility, required documents, and step-by-step application process for ${title}.`;
+  }
+}
 
 const BENEFICIARY_OPTIONS = [
   { value: 'all', label: 'All Beneficiaries' },
@@ -183,7 +204,7 @@ export const ExploreSchemesScreen: React.FC = () => {
                 <span>{selectedScheme.gazetteOrPortalRef}</span>
               </div>
               <h1 className="font-display text-2xl sm:text-3xl font-bold text-on-surface">
-                {selectedScheme.name[language]}
+                {pickLocalized(selectedScheme.name, language)}
               </h1>
               <p className="text-sm font-medium text-on-surface-variant">
                 {selectedScheme.ministryOrDepartment}
@@ -221,12 +242,7 @@ export const ExploreSchemesScreen: React.FC = () => {
                 type="button"
                 onClick={() =>
                   navigateTo('ask-bhashasetu', {
-                    chatPrompt:
-                      language === 'hi'
-                        ? `${selectedScheme.name.hi} योजना के लिए पात्रता, दस्तावेज़ और आवेदन प्रक्रिया सरल भाषा में समझाएं।`
-                        : language === 'kn'
-                          ? `${selectedScheme.name.kn} ಯೋಜನೆಯ ಅರ್ಹತೆ, ದಾಖಲೆಗಳು ಮತ್ತು ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನವನ್ನು ಸರಳವಾಗಿ ವಿವರಿಸಿ.`
-                          : `Explain eligibility, required documents, and step-by-step application process for ${selectedScheme.name.en}.`,
+                    chatPrompt: buildAskSchemePrompt(selectedScheme, language),
                   })
                 }
                 className="px-4 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-primary-container text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
@@ -238,7 +254,7 @@ export const ExploreSchemesScreen: React.FC = () => {
           </div>
 
           <div className="p-4 rounded-2xl bg-surface-container-low text-sm sm:text-base text-on-surface font-medium">
-            {selectedScheme.shortBenefit[language]}
+            {pickLocalized(selectedScheme.shortBenefit, language)}
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-outline-variant/25 text-xs text-on-surface-variant">
@@ -266,7 +282,7 @@ export const ExploreSchemesScreen: React.FC = () => {
                 {t.schemes.description}
               </h2>
               <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
-                {selectedScheme.description[language]}
+                {pickLocalized(selectedScheme.description, language)}
               </p>
             </section>
 
@@ -278,7 +294,7 @@ export const ExploreSchemesScreen: React.FC = () => {
                 {selectedScheme.benefits.map((b, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-sm sm:text-base text-on-surface">
                     <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-1" />
-                    <span>{b[language]}</span>
+                    <span>{pickLocalized(b, language)}</span>
                   </li>
                 ))}
               </ul>
@@ -294,7 +310,7 @@ export const ExploreSchemesScreen: React.FC = () => {
                     <span className="w-5 h-5 rounded-full bg-surface-container text-primary text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
                       {i + 1}
                     </span>
-                    <span>{item[language]}</span>
+                    <span>{pickLocalized(item, language)}</span>
                   </li>
                 ))}
               </ul>
@@ -310,7 +326,7 @@ export const ExploreSchemesScreen: React.FC = () => {
                     <span className="w-6 h-6 rounded-xl bg-primary text-on-primary text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
                       {i + 1}
                     </span>
-                    <span>{step[language]}</span>
+                    <span>{pickLocalized(step, language)}</span>
                   </li>
                 ))}
               </ol>
@@ -330,7 +346,7 @@ export const ExploreSchemesScreen: React.FC = () => {
                     key={i}
                     className="p-3 rounded-xl bg-surface-container-low text-sm text-on-surface"
                   >
-                    {docItem[language]}
+                    {pickLocalized(docItem, language)}
                   </li>
                 ))}
               </ul>
@@ -548,7 +564,7 @@ export const ExploreSchemesScreen: React.FC = () => {
                 key={s.id}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low text-xs font-medium text-on-surface max-w-[175px]"
               >
-                <span className="truncate">{s.name[language]}</span>
+                <span className="truncate">{pickLocalized(s.name, language)}</span>
                 <button
                   type="button"
                   aria-label="Remove"

@@ -13,9 +13,13 @@ export const APP_CONFIG = {
   appName: 'BhashaSetu',
   tagline: 'Your language. Your rights. Your access.',
   supportedLanguages: [
-    { code: 'en' as Language, label: 'English', nativeLabel: 'English' },
-    { code: 'hi' as Language, label: 'Hindi', nativeLabel: 'हिंदी' },
-    { code: 'kn' as Language, label: 'Kannada', nativeLabel: 'ಕನ್ನಡ' },
+    { code: 'en' as Language, label: 'English', nativeLabel: 'English', speechLocale: 'en-IN' },
+    { code: 'hi' as Language, label: 'Hindi', nativeLabel: 'हिंदी', speechLocale: 'hi-IN' },
+    { code: 'kn' as Language, label: 'Kannada', nativeLabel: 'ಕನ್ನಡ', speechLocale: 'kn-IN' },
+    { code: 'ta' as Language, label: 'Tamil', nativeLabel: 'தமிழ்', speechLocale: 'ta-IN' },
+    { code: 'te' as Language, label: 'Telugu', nativeLabel: 'తెలుగు', speechLocale: 'te-IN' },
+    { code: 'mr' as Language, label: 'Marathi', nativeLabel: 'मराठी', speechLocale: 'mr-IN' },
+    { code: 'bn' as Language, label: 'Bengali', nativeLabel: 'বাংলা', speechLocale: 'bn-IN' },
   ],
   upload: {
     maxFileSizeMb: 10,

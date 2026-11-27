@@ -20,7 +20,45 @@ import { SchemeCard } from '../components/SchemeCard.tsx';
 import { useApp } from '../context/AppContext.tsx';
 import { VERIFIED_SCHEMES } from '../data/verifiedSchemes.ts';
 import { apiClient } from '../services/apiClient.ts';
-import type { GovernmentScheme } from '../types/index.ts';
+import type { GovernmentScheme, Language } from '../types/index.ts';
+
+const CTA_BANNER_COPY: Record<Language, { title: string; subtitle: string }> = {
+  en: {
+    title: 'Not sure which government scheme fits your family?',
+    subtitle:
+      'Ask BhashaSetu naturally in 7 major Indian languages (including Hinglish/regional mix), or run our 5-question deterministic check.',
+  },
+  hi: {
+    title: 'क्या आपको समझ नहीं आ रहा कि कौन सी योजना आपके लिए सही है?',
+    subtitle:
+      'भाषासेतु से 7 प्रमुख भारतीय भाषाओं में पूछें, या हमारी 5-प्रश्न पात्रता जांच चलाएं।',
+  },
+  kn: {
+    title: 'ನಿಮಗೆ ಯಾವ ಸರ್ಕಾರಿ ಯೋಜನೆ ಸೂಕ್ತ ಎಂದು ತಿಳಿಯಬೇಕೇ?',
+    subtitle:
+      '7 ಪ್ರಮುಖ ಭಾರತೀಯ ಭಾಷೆಗಳಲ್ಲಿ ಭಾಷಾಸೇತುವನ್ನು ಕೇಳಿ, ಅಥವಾ 5 ಪ್ರಶ್ನೆಗಳ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ.',
+  },
+  ta: {
+    title: 'உங்கள் குடும்பத்திற்கு எந்த அரசுத் திட்டம் பொருந்தும் எனத் தெரியவில்லையா?',
+    subtitle:
+      '7 முக்கிய இந்திய மொழிகளில் BhashaSetu-விடம் இயல்பாகக் கேளுங்கள் அல்லது 5 கேள்விகள் கொண்ட தகுதிச் சோதனையை இயக்குங்கள்.',
+  },
+  te: {
+    title: 'మీ కుటుంబానికి ఏ ప్రభుత్వ పథకం సరిపోతుందో తెలియదా?',
+    subtitle:
+      '7 ప్రధాన భారతీయ భాషలలో BhashaSetu ను సహజంగా అడగండి లేదా 5 ప్రశ్నల అర్హత పరీక్షను నిర్వహించండి.',
+  },
+  mr: {
+    title: 'तुमच्या कुटुंबासाठी कोणती सरकारी योजना योग्य आहे हे समजत नाही का?',
+    subtitle:
+      '7 प्रमुख भारतीय भाषांमध्ये BhashaSetu ला विचारा किंवा आमची 5-प्रश्नांची पात्रता तपासणी करा.',
+  },
+  bn: {
+    title: 'আপনার পরিবারের জন্য কোন সরকারি প্রকল্পটি উপযুক্ত বুঝতে পারছেন না?',
+    subtitle:
+      '৭টি প্রধান ভারতীয় ভাষায় BhashaSetu-কে জিজ্ঞাসা করুন, অথবা আমাদের ৫টি প্রশ্নের যোগ্যতা যাচাই চালান।',
+  },
+};
 
 export const HomeScreen: React.FC = () => {
   const { language, t, navigateTo, userProfile } = useApp();
@@ -254,32 +292,24 @@ export const HomeScreen: React.FC = () => {
       <section className="p-6 rounded-3xl bg-primary text-on-primary flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
         <div className="flex flex-col gap-1 max-w-2xl">
           <h3 className="font-display text-lg font-semibold">
-            {language === 'hi'
-              ? 'क्या आपको समझ नहीं आ रहा कि कौन सी योजना आपके लिए सही है?'
-              : language === 'kn'
-                ? 'ನಿಮಗೆ ಯಾವ ಯೋಜನೆ ಸೂಕ್ತ ಎಂದು ತಿಳಿಯಬೇಕೇ?'
-                : 'Not sure which government scheme fits your family?'}
+            {(CTA_BANNER_COPY[language] || CTA_BANNER_COPY.en).title}
           </h3>
-          <p className="text-sm text-primary-fixed">
-            {language === 'hi'
-              ? 'भाषासेतु से हिंदी, कन्नड़ या अंग्रेज़ी में पूछें, या 5-प्रश्न पात्रता जांच चलाएं।'
-              : language === 'kn'
-                ? 'ಕನ್ನಡ, ಹಿಂದಿ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಭಾಷಾಸೇತುವನ್ನು ಕೇಳಿ, ಅಥವಾ 5 ಪ್ರಶ್ನೆಗಳ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ.'
-                : 'Ask BhashaSetu naturally in English, Hindi, Kannada, or Hinglish/Kanglish, or run our 5-question deterministic check.'}
+          <p className="text-sm text-on-primary/90">
+            {(CTA_BANNER_COPY[language] || CTA_BANNER_COPY.en).subtitle}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={() => navigateTo('ask-bhashasetu')}
-            className="px-5 py-2.5 rounded-xl bg-surface-container-lowest text-primary font-semibold text-sm hover:bg-primary-fixed transition-colors cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-surface-container-lowest text-primary font-semibold text-sm hover:opacity-95 transition-opacity cursor-pointer"
           >
             {t.home.qaAskTitle}
           </button>
           <button
             type="button"
             onClick={() => navigateTo('eligibility-checker')}
-            className="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary-container border border-primary-fixed/40 font-semibold text-sm hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-on-primary/15 text-on-primary border border-on-primary/35 font-semibold text-sm hover:bg-on-primary/25 transition-colors cursor-pointer"
           >
             {t.home.qaEligTitle}
           </button>

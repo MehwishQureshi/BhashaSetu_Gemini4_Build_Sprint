@@ -7,6 +7,7 @@
  */
 
 import type { Language } from '../types/index.ts';
+import { EXTRA_TRANSLATIONS } from './extraLanguages.ts';
 
 export interface TranslationDictionary {
   brand: {
@@ -281,7 +282,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     },
     onboarding: {
       welcomeTitle: 'Welcome to BhashaSetu',
-      welcomeSubtitle: 'Discover verified Indian government schemes, evaluate your eligibility, and simplify official documents in English, Hindi, or Kannada.',
+      welcomeSubtitle: 'Discover verified Indian government schemes, evaluate your eligibility, and simplify official documents across 7 major Indian languages.',
       chooseLanguage: 'Choose your preferred language',
       continueGoogle: 'Continue with Google',
       continueGuest: 'Continue as Guest',
@@ -307,7 +308,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       qaExploreTitle: 'Explore Schemes',
       qaExploreDesc: 'Filter verified Central & State schemes by category, state, and beneficiary.',
       qaAskTitle: 'Ask BhashaSetu',
-      qaAskDesc: 'Ask questions in English, Hindi, Kannada, or code-mixed language.',
+      qaAskDesc: 'Ask questions in English, Hindi, Kannada, Tamil, Telugu, Marathi, Bengali, or mixed language.',
       qaDocTitle: 'Document Analyser',
       qaDocDesc: 'Upload PDFs or images to extract deadlines, steps, and required papers.',
       qaEligTitle: 'Eligibility Checker',
@@ -403,11 +404,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     },
     chat: {
       pageTitle: 'Ask BhashaSetu',
-      pageSubtitle: 'Ask about Indian government schemes, documents, or application steps in English, Hindi, Kannada, or mixed language.',
+      pageSubtitle: 'Ask about Indian government schemes, documents, or application steps in 7 major Indian languages or mixed language.',
       newChat: 'New Conversation',
       historyTitle: 'Recent Conversations',
       noHistory: 'Your saved conversations will appear here.',
-      inputPlaceholder: 'Ask in English, हिंदी, ಕನ್ನಡ, or Hinglish/Kanglish...',
+      inputPlaceholder: 'Ask in English, हिंदी, ಕನ್ನಡ, தமிழ், తెలుగు, मराठी, or বাংলা...',
       send: 'Send',
       thinking: 'Checking verified schemes...',
       verifiedSources: 'Verified Official Schemes Referenced',
@@ -982,4 +983,5 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       close: 'ಮುಚ್ಚಿ',
     },
   },
+  ...EXTRA_TRANSLATIONS,
 };

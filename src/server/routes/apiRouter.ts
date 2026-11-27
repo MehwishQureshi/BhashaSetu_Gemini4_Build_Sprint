@@ -54,7 +54,27 @@ const upload = multer({
   },
 });
 
-const LanguageSchema = z.enum(['en', 'hi', 'kn']).default('en');
+const LanguageSchema = z.enum(['en', 'hi', 'kn', 'ta', 'te', 'mr', 'bn']).default('en');
+
+const CHAT_DISCLAIMERS: Record<Language, string> = {
+  en: 'This guidance is grounded in verified government portal records. Always verify current norms on the official government website before applying.',
+  hi: 'यह मार्गदर्शन सत्यापित सरकारी पोर्टल डेटा पर आधारित है। आवेदन से पहले आधिकारिक वेबसाइट पर अंतिम शर्तें जांचें।',
+  kn: 'ಈ ಮಾರ್ಗದರ್ಶನವು ಪರಿಶೀಲಿಸಿದ ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್ ಮಾಹಿತಿಯನ್ನು ಆಧರಿಸಿದೆ. ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ಪರಿಶೀಲಿಸಿ.',
+  ta: 'இந்த வழிகாட்டுதல் சரிபார்க்கப்பட்ட அரசு இணையதள பதிவுகளை அடிப்படையாகக் கொண்டது. விண்ணப்பிப்பதற்கு முன் அதிகாரப்பூர்வ இணையதளத்தில் தற்போதைய விதிமுறைகளைச் சரிபார்க்கவும்.',
+  te: 'ఈ మార్గదర్శకత్వం ధృవీకరించబడిన ప్రభుత్వ పోర్టల్ రికార్డులపై ఆధారపడి ఉంటుంది. దరఖాస్తు చేసే ముందు అధికారిక ప్రభుత్వ వెబ్‌సైట్‌లో ప్రస్తుత నిబంధనలను తప్పనిసరిగా పరిశీలించండి.',
+  mr: 'हे मार्गदर्शन सत्यापित सरकारी पोर्टल नोंदींवर आधारित आहे. अर्ज करण्यापूर्वी अधिकृत सरकारी वेबसाइटवर अद्ययावत नियम नक्की तपासा.',
+  bn: 'এই নির্দেশিকা যাচাইকৃত সরকারি পোর্টালের তথ্যের উপর ভিত্তি করে তৈরি। আবেদনের আগে সর্বদা সরকারি ওয়েবসাইটে বর্তমান নিয়মাবলি যাচাই করুন।',
+};
+
+const ELIGIBILITY_DISCLAIMERS: Record<Language, string> = {
+  en: 'This evaluation is deterministic and based on your self-declared profile. Final approval and verification rest solely with the respective government department.',
+  hi: 'यह परिणाम स्व-घोषित विवरण और सत्यापित योजना मानदंडों पर आधारित है। अंतिम स्वीकृति संबंधित सरकारी विभाग द्वारा ही की जाएगी।',
+  kn: 'ಈ ಫಲಿತಾಂಶವು ಸ್ವಯಂ-ಘೋಷಿತ ವಿವರಗಳು ಮತ್ತು ಪರಿಶೀಲಿಸಿದ ನಿಯಮಗಳನ್ನು ಆಧರಿಸಿದೆ. ಅಂತಿಮ ಅನುಮೋದನೆ ಸಂಬಂಧಿತ ಸರ್ಕಾರಿ ಇಲಾಖೆಗೆ ಸೇರಿದೆ.',
+  ta: 'இந்த மதிப்பீடு உங்கள் சுய-அறிவிப்பு விவரங்கள் மற்றும் சரிபார்க்கப்பட்ட திட்ட விதிகளின் அடிப்படையில் கணிக்கப்பட்டது. இறுதி ஒப்புதல் சம்பந்தப்பட்ட அரசுத் துறைக்கே உரியது.',
+  te: 'ఈ మూల్యాంకనం మీరు అందించిన వివరాల ఆధారంగా నియమబద్ధంగా రూపొందించబడింది. తుది ఆమోదం మరియు ధృవీకరణ పూర్తిగా సంబంధిత ప్రభుత్వ శాఖకు చెందుతుంది.',
+  mr: 'हे मूल्यांकन आपल्या स्व-घोषित माहितीवर आणि सत्यापित निकषांवर आधारित आहे. अंतिम मंजुरी व पडताळणी संबंधित सरकारी विभागाकडेच असते.',
+  bn: 'এই মূল্যায়ন আপনার স্ব-ঘোষিত প্রোফাইল এবং যাচাইকৃত শর্তের উপর ভিত্তি করে তৈরি। চূড়ান্ত অনুমোদন ও যাচাইকরণ সম্পূর্ণভাবে সংশ্লিষ্ট সরকারি দপ্তরের এখতিয়ারভুক্ত।',
+};
 
 const ChatRequestSchema = z.object({
   message: z.string().trim().min(1, 'Message cannot be empty').max(2000),
@@ -232,12 +252,7 @@ router.post('/chat', optionalAuthMiddleware, aiLimiter, async (req, res) => {
       aiResult.matchedSchemeIds.includes(s.id)
     );
 
-    const disclaimer =
-      language === 'hi'
-        ? 'यह मार्गदर्शन सत्यापित सरकारी पोर्टल डेटा पर आधारित है। आवेदन से पहले आधिकारिक वेबसाइट पर अंतिम शर्तें जांचें।'
-        : language === 'kn'
-          ? 'ಈ ಮಾರ್ಗದರ್ಶನವು ಪರಿಶೀಲಿಸಿದ ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್ ಮಾಹಿತಿಯನ್ನು ಆಧರಿಸಿದೆ. ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ಪರಿಶೀಲಿಸಿ.'
-          : 'This guidance is grounded in verified government portal records. Always verify current norms on the official government website before applying.';
+    const disclaimer = CHAT_DISCLAIMERS[language] || CHAT_DISCLAIMERS.en;
 
     res.json({
       ok: true,
@@ -480,12 +495,7 @@ router.post('/eligibility/evaluate', optionalAuthMiddleware, async (req, res) =>
     }
   }
 
-  const disclaimer =
-    input.language === 'hi'
-      ? 'यह परिणाम स्व-घोषित विवरण और सत्यापित योजना मानदंडों पर आधारित है। अंतिम स्वीकृति संबंधित सरकारी विभाग द्वारा ही की जाएगी।'
-      : input.language === 'kn'
-        ? 'ಈ ಫಲಿತಾಂಶವು ಸ್ವಯಂ-ಘೋಷಿತ ವಿವರಗಳು ಮತ್ತು ಪರಿಶೀಲಿಸಿದ ನಿಯಮಗಳನ್ನು ಆಧರಿಸಿದೆ. ಅಂತಿಮ ಅನುಮೋದನೆ ಸಂಬಂಧಿತ ಸರ್ಕಾರಿ ಇಲಾಖೆಗೆ ಸೇರಿದೆ.'
-        : 'This evaluation is deterministic and based on your self-declared profile. Final approval and verification rest solely with the respective government department.';
+  const disclaimer = ELIGIBILITY_DISCLAIMERS[input.language] || ELIGIBILITY_DISCLAIMERS.en;
 
   const payload: EligibilityEvaluationResponse = {
     evaluatedAt: new Date().toISOString(),

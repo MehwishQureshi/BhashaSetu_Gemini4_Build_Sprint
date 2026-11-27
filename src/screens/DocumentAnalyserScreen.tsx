@@ -12,7 +12,9 @@ import {
   AlertCircle,
   AlertTriangle,
   Calendar,
+  Check,
   CheckCircle2,
+  Copy,
   FileSearch,
   FileText,
   FolderOpen,
@@ -20,6 +22,7 @@ import {
   Loader2,
   Mic,
   MicOff,
+  Printer,
   Send,
   ShieldAlert,
   Sparkles,
@@ -68,6 +71,7 @@ export const DocumentAnalyserScreen: React.FC<DocumentAnalyserScreenProps> = ({ 
   const [followUpLoading, setFollowUpLoading] = useState(false);
   const [followUpError, setFollowUpError] = useState<string | null>(null);
   const [followUps, setFollowUps] = useState<FollowUpTurn[]>([]);
+  const [copiedReport, setCopiedReport] = useState(false);
 
   const {
     canRecognize,
@@ -131,7 +135,32 @@ export const DocumentAnalyserScreen: React.FC<DocumentAnalyserScreenProps> = ({ 
 
     try {
       const { analysis } = await apiClient.analyzeDocument(selectedFile, language);
-      const saved = await saveAnalysedDocument(analysis, selectedFile);
+      let saved: SavedDocumentRecord;
+      try {
+        saved = await saveAnalysedDocument(analysis, selectedFile);
+      } catch (persistErr) {
+        console.warn('Unable to persist analysed document to Firestore:', persistErr);
+        saved = {
+          id: `session_doc_${Date.now()}`,
+          userId: 'session',
+          fileName: analysis.fileName,
+          mimeType: analysis.mimeType,
+          fileSizeBytes: analysis.fileSizeBytes,
+          language: analysis.language,
+          documentType: analysis.documentType,
+          summary: analysis.summary,
+          importantInformation: analysis.explicitlyStated.importantInformation,
+          datesAndDeadlines: analysis.explicitlyStated.datesAndDeadlines,
+          eligibilityRequirements: analysis.explicitlyStated.eligibilityRequirements,
+          requiredDocuments: analysis.explicitlyStated.requiredDocuments,
+          instructions: analysis.explicitlyStated.instructions,
+          actionableNextSteps: analysis.aiInterpretation.actionableNextSteps,
+          notFoundInDocument: analysis.notFoundInDocument,
+          plainLanguageExplanation: analysis.aiInterpretation.plainLanguageExplanation,
+          authenticityNotice: analysis.authenticityNotice,
+          createdAt: new Date().toISOString(),
+        };
+      }
       setActiveDoc(saved);
       setSelectedDocumentId(saved.id);
       setSelectedFile(null);
@@ -180,6 +209,36 @@ export const DocumentAnalyserScreen: React.FC<DocumentAnalyserScreenProps> = ({ 
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  };
+
+  const handleCopyReport = async (docRecord: SavedDocumentRecord) => {
+    const sections = [
+      `${docRecord.documentType}: ${docRecord.fileName}`,
+      '',
+      `${t.documents.summaryTitle}:`,
+      docRecord.summary,
+      docRecord.datesAndDeadlines.length > 0
+        ? `\n${t.documents.datesAndDeadlines}:\n- ${docRecord.datesAndDeadlines.join('\n- ')}`
+        : '',
+      docRecord.importantInformation.length > 0
+        ? `\n${t.documents.importantInfo}:\n- ${docRecord.importantInformation.join('\n- ')}`
+        : '',
+      docRecord.actionableNextSteps.length > 0
+        ? `\n${t.documents.nextSteps}:\n${docRecord.actionableNextSteps.map((s, i) => `${i + 1}. ${s}`).join('\n')}`
+        : '',
+      '',
+      `${t.documents.authenticityLabel}: ${docRecord.authenticityNotice}`,
+    ]
+      .filter((line) => line !== '')
+      .join('\n');
+
+    try {
+      await navigator.clipboard.writeText(sections);
+      setCopiedReport(true);
+      window.setTimeout(() => setCopiedReport(false), 2500);
+    } catch {
+      // Ignore clipboard failures in restricted environments
+    }
   };
 
   return (
@@ -351,16 +410,40 @@ export const DocumentAnalyserScreen: React.FC<DocumentAnalyserScreenProps> = ({ 
               <>
                 <article className="bg-surface-container-lowest rounded-3xl p-6 sm:p-8 shadow-sm border border-outline-variant/25 flex flex-col gap-6">
                   {/* Doc Meta Header */}
-                  <div className="flex flex-col gap-1 pb-4 border-b border-outline-variant/20">
-                    <span className="text-xs font-semibold text-primary uppercase tracking-wider">
-                      {displayedDoc.documentType}
-                    </span>
-                    <h2 className="font-display text-xl sm:text-2xl font-bold text-on-surface break-words">
-                      {displayedDoc.fileName}
-                    </h2>
-                    <span className="text-xs text-on-surface-variant tabular-nums">
-                      {formatBytes(displayedDoc.fileSizeBytes)} · {displayedDoc.mimeType}
-                    </span>
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-outline-variant/20">
+                    <div className="flex flex-col gap-1 min-w-0">
+                      <span className="text-xs font-semibold text-primary uppercase tracking-wider">
+                        {displayedDoc.documentType}
+                      </span>
+                      <h2 className="font-display text-xl sm:text-2xl font-bold text-on-surface break-words">
+                        {displayedDoc.fileName}
+                      </h2>
+                      <span className="text-xs text-on-surface-variant tabular-nums">
+                        {formatBytes(displayedDoc.fileSizeBytes)} · {displayedDoc.mimeType}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 shrink-0 no-print">
+                      <button
+                        type="button"
+                        onClick={() => void handleCopyReport(displayedDoc)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-on-surface transition-colors cursor-pointer"
+                      >
+                        {copiedReport ? (
+                          <Check className="w-3.5 h-3.5 text-primary" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5 text-primary" />
+                        )}
+                        <span>{copiedReport ? t.enhancements.copied : t.enhancements.copyChecklist}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => window.print()}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-on-surface transition-colors cursor-pointer"
+                      >
+                        <Printer className="w-3.5 h-3.5 text-primary" />
+                        <span>{t.eligibility.printPdfBtn}</span>
+                      </button>
+                    </div>
                   </div>
 
                   {/* Authenticity Disclaimer Banner */}
@@ -381,8 +464,14 @@ export const DocumentAnalyserScreen: React.FC<DocumentAnalyserScreenProps> = ({ 
                       {canSpeak && displayedDoc.summary && (
                         <button
                           type="button"
-                          onClick={() => toggleSpeak(`doc_summary_${displayedDoc.id}`, displayedDoc.summary)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-primary transition-colors cursor-pointer"
+                          onClick={() =>
+                            toggleSpeak(
+                              `doc_summary_${displayedDoc.id}`,
+                              displayedDoc.summary,
+                              displayedDoc.language || language
+                            )
+                          }
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-primary transition-colors cursor-pointer no-print"
                         >
                           {speakingId === `doc_summary_${displayedDoc.id}` ? (
                             <>
@@ -493,7 +582,8 @@ export const DocumentAnalyserScreen: React.FC<DocumentAnalyserScreenProps> = ({ 
                               [
                                 displayedDoc.plainLanguageExplanation,
                                 ...displayedDoc.actionableNextSteps,
-                              ].join('. ')
+                              ].join('. '),
+                              displayedDoc.language || language
                             )
                           }
                           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest/80 hover:bg-surface-container-lowest text-xs font-semibold text-primary transition-colors cursor-pointer"

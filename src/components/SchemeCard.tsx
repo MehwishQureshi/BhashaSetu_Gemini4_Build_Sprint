@@ -9,6 +9,7 @@
 import React from 'react';
 import { ArrowRight, Bookmark, BookmarkCheck, Scale, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
+import { pickLocalized } from '../i18n/localize.ts';
 import type { GovernmentScheme } from '../types/index.ts';
 
 interface SchemeCardProps {
@@ -90,11 +91,11 @@ export const SchemeCard: React.FC<SchemeCardProps> = ({
         </div>
 
         <h3 className="font-display text-lg font-semibold text-on-surface leading-snug">
-          {scheme.name[language]}
+          {pickLocalized(scheme.name, language)}
         </h3>
 
         <p className="text-sm text-on-surface-variant leading-relaxed">
-          {scheme.shortBenefit[language]}
+          {pickLocalized(scheme.shortBenefit, language)}
         </p>
 
         <p className="text-xs text-on-surface-variant/85">{scheme.ministryOrDepartment}</p>

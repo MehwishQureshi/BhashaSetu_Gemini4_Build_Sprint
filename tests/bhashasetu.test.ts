@@ -9,6 +9,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { VERIFIED_SCHEMES } from '../src/data/verifiedSchemes.ts';
+import { TRANSLATIONS } from '../src/i18n/translations.ts';
+import {
+  SUPPORTED_LANGUAGE_CODES,
+  isSupportedLanguage,
+  pickLocalized,
+} from '../src/i18n/localize.ts';
 import { evaluateDeterministicEligibility } from '../src/server/services/eligibilityEngine.ts';
 import {
   getVerifiedSchemeById,
@@ -22,7 +28,7 @@ import {
 } from '../src/server/services/geminiService.ts';
 
 test('Verified schemes catalog contains valid official URLs and verification dates', () => {
-  assert.ok(VERIFIED_SCHEMES.length >= 12);
+  assert.ok(VERIFIED_SCHEMES.length >= 18);
   for (const scheme of VERIFIED_SCHEMES) {
     assert.ok(scheme.id.length > 0);
     assert.ok(scheme.name.en && scheme.name.hi && scheme.name.kn);
@@ -54,15 +60,30 @@ test('Deterministic eligibility engine evaluates Karnataka small farmer OBC accu
   assert.ok(ineligibleIds.has('karnataka-yuva-nidhi'), 'Yuva Nidhi should be likely ineligible for a farmer');
 });
 
-test('Multilingual scheme search & RAG retrieval handle English, Hindi, and Kannada queries', () => {
+test('Multilingual scheme search & RAG retrieval handle all 7 Indian language queries', () => {
   const hindiMatches = searchVerifiedSchemes({ q: 'किसान' });
   assert.ok(hindiMatches.some((s) => s.id === 'pm-kisan'));
 
   const kannadaMatches = searchVerifiedSchemes({ q: 'ಗೃಹ ಲಕ್ಷ್ಮಿ' });
   assert.ok(kannadaMatches.some((s) => s.id === 'karnataka-gruha-lakshmi'));
 
+  const tamilMatches = searchVerifiedSchemes({ q: 'கலைஞர்' });
+  assert.ok(tamilMatches.some((s) => s.id === 'tamilnadu-kalaignar-magalir'));
+
+  const teluguMatches = searchVerifiedSchemes({ q: 'రైతు భరోసా' });
+  assert.ok(teluguMatches.some((s) => s.id === 'ts-rythu-bharosa'));
+
+  const bengaliMatches = searchVerifiedSchemes({ q: 'লক্ষ্মীর ভাণ্ডার' });
+  assert.ok(bengaliMatches.some((s) => s.id === 'wb-lakshmir-bhandar'));
+
+  const marathiMatches = searchVerifiedSchemes({ q: 'लाडकी बहीण' });
+  assert.ok(marathiMatches.some((s) => s.id === 'maharashtra-ladki-bahin'));
+
   const codeMixed = retrieveRelevantSchemesForQuery('Karnataka Yuva Nidhi graduate stipend', 'KA', 5);
   assert.ok(codeMixed.some((s) => s.id === 'karnataka-yuva-nidhi'));
+
+  const tamilRag = retrieveRelevantSchemesForQuery('தமிழ்நாடு பெண்கள் உதவித்தொகை', 'TN', 5);
+  assert.ok(tamilRag.some((s) => s.id === 'tamilnadu-kalaignar-magalir'));
 
   assert.equal(getVerifiedSchemeById('pm-kisan')?.id, 'pm-kisan');
   assert.equal(getVerifiedSchemeById('nonexistent-scheme'), null);
@@ -101,7 +122,7 @@ test('Document extraction parser handles fenced JSON and clamps oversized or nul
   }
 });
 
-test('Expanded state coverage includes verified Maharashtra, Tamil Nadu, and Uttar Pradesh schemes', () => {
+test('Expanded state coverage includes verified Maharashtra, Tamil Nadu, Uttar Pradesh, West Bengal, and Telangana schemes', () => {
   const mhSchemes = searchVerifiedSchemes({ state: 'MH' });
   assert.ok(mhSchemes.some((s) => s.id === 'maharashtra-ladki-bahin'));
   assert.ok(mhSchemes.some((s) => s.id === 'maharashtra-mjpjay'));
@@ -112,16 +133,51 @@ test('Expanded state coverage includes verified Maharashtra, Tamil Nadu, and Utt
   const upSchemes = searchVerifiedSchemes({ state: 'UP' });
   assert.ok(upSchemes.some((s) => s.id === 'up-kanya-sumangala'));
 
-  const mhEval = evaluateDeterministicEligibility({
-    state: 'MH',
+  const wbSchemes = searchVerifiedSchemes({ state: 'WB' });
+  assert.ok(wbSchemes.some((s) => s.id === 'wb-lakshmir-bhandar'));
+
+  const tsSchemes = searchVerifiedSchemes({ state: 'TS' });
+  assert.ok(tsSchemes.some((s) => s.id === 'ts-rythu-bharosa'));
+
+  const wbEval = evaluateDeterministicEligibility({
+    state: 'WB',
     ageBracket: '26-35',
     occupation: 'homemaker',
     incomeBracket: 'under_1_5L',
     socialCategories: ['FemaleHeaded'],
-    language: 'en',
+    language: 'bn',
   });
-  const mhEligible = new Set(mhEval.potentiallyEligible.map((r) => r.schemeId));
-  assert.ok(mhEligible.has('maharashtra-ladki-bahin'));
-  assert.ok(mhEligible.has('maharashtra-mjpjay'));
+  assert.ok(wbEval.potentiallyEligible.some((r) => r.schemeId === 'wb-lakshmir-bhandar'));
+
+  const tsEval = evaluateDeterministicEligibility({
+    state: 'TS',
+    ageBracket: '36-55',
+    occupation: 'farmer',
+    incomeBracket: 'under_1_5L',
+    socialCategories: ['OBC'],
+    language: 'te',
+  });
+  assert.ok(tsEval.potentiallyEligible.some((r) => r.schemeId === 'ts-rythu-bharosa'));
+});
+
+test('All 7 Indian language dictionaries are complete and pickLocalized falls back safely', () => {
+  assert.equal(SUPPORTED_LANGUAGE_CODES.length, 7);
+  assert.equal(isSupportedLanguage('ta'), true);
+  assert.equal(isSupportedLanguage('fr'), false);
+
+  const enSections = Object.keys(TRANSLATIONS.en) as (keyof typeof TRANSLATIONS.en)[];
+  for (const lang of SUPPORTED_LANGUAGE_CODES) {
+    const dict = TRANSLATIONS[lang];
+    assert.ok(dict, `Missing dictionary for ${lang}`);
+    for (const section of enSections) {
+      const enKeys = Object.keys(TRANSLATIONS.en[section]);
+      const langKeys = Object.keys(dict[section]);
+      assert.deepEqual(langKeys.sort(), enKeys.sort(), `Key mismatch in ${lang}.${String(section)}`);
+    }
+  }
+
+  const sample = { en: 'English Title', hi: 'हिन्दी', kn: 'ಕನ್ನಡ', ta: 'தமிழ்' };
+  assert.equal(pickLocalized(sample, 'ta'), 'தமிழ்');
+  assert.equal(pickLocalized(sample, 'bn'), 'English Title');
 });
 

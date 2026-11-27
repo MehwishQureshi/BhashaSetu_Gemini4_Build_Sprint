@@ -38,7 +38,15 @@ service cloud.firestore {
     }
 
     function isValidLanguage(lang) {
-      return lang is string && lang.size() == 2 && (lang == 'en' || lang == 'hi' || lang == 'kn');
+      return lang is string && lang.size() == 2 && (
+        lang == 'en' ||
+        lang == 'hi' ||
+        lang == 'kn' ||
+        lang == 'ta' ||
+        lang == 'te' ||
+        lang == 'mr' ||
+        lang == 'bn'
+      );
     }
 
     function isValidString(val, minLen, maxLen) {

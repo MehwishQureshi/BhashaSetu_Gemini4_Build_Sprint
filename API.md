@@ -21,3 +21,6 @@ or on error:
 | `POST` | `/api/v1/documents/analyze` | Optional Bearer | Multipart upload (`file`, `language`) validated by MIME + magic bytes for structured Gemini extraction |
 | `POST` | `/api/v1/documents/followup` | Optional Bearer | Multilingual follow-up Q&A grounded in extracted document context |
 | `POST` | `/api/v1/eligibility/evaluate` | Optional Bearer | Deterministic eligibility engine + optional Gemini localized explanation |
+
+## Supported `language` Codes
+`en` (English), `hi` (Hindi), `kn` (Kannada), `ta` (Tamil), `te` (Telugu), `mr` (Marathi), `bn` (Bengali).

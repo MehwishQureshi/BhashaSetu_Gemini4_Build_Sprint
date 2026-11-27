@@ -14,6 +14,10 @@ const SPEECH_LOCALE: Record<Language, string> = {
   en: 'en-IN',
   hi: 'hi-IN',
   kn: 'kn-IN',
+  ta: 'ta-IN',
+  te: 'te-IN',
+  mr: 'mr-IN',
+  bn: 'bn-IN',
 };
 
 interface BrowserSpeechRecognitionEvent extends Event {

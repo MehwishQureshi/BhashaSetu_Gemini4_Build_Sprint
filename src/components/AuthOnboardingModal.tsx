@@ -102,7 +102,7 @@ export const AuthOnboardingModal: React.FC = () => {
           <p className="text-xs font-semibold text-on-surface-variant mb-2">
             {t.onboarding.chooseLanguage}
           </p>
-          <div className="grid grid-cols-3 gap-2 p-1 bg-surface-container-low rounded-2xl">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-surface-container-low rounded-2xl">
             {APP_CONFIG.supportedLanguages.map((opt) => {
               const active = language === opt.code;
               return (
@@ -110,13 +110,20 @@ export const AuthOnboardingModal: React.FC = () => {
                   key={opt.code}
                   type="button"
                   onClick={() => setLanguage(opt.code)}
-                  className={`py-2.5 px-3 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+                  className={`py-2 px-2.5 rounded-xl text-center transition-all cursor-pointer flex flex-col items-center justify-center ${
                     active
                       ? 'bg-primary text-on-primary shadow-sm'
-                      : 'text-on-surface-variant hover:bg-surface-container'
+                      : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
                   }`}
                 >
-                  {opt.nativeLabel}
+                  <span className="text-sm font-semibold leading-tight">{opt.nativeLabel}</span>
+                  <span
+                    className={`text-[10px] leading-tight mt-0.5 ${
+                      active ? 'text-on-primary/80' : 'text-on-surface-variant/80'
+                    }`}
+                  >
+                    {opt.label}
+                  </span>
                 </button>
               );
             })}

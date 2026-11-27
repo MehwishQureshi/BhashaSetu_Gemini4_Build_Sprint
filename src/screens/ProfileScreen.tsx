@@ -25,6 +25,7 @@ import { PWAInstallButton } from '../components/PWAInstallButton.tsx';
 import { APP_CONFIG } from '../config/appConfig.ts';
 import { useApp } from '../context/AppContext.tsx';
 import { VERIFIED_SCHEMES } from '../data/verifiedSchemes.ts';
+import { pickLocalized } from '../i18n/localize.ts';
 
 export const ProfileScreen: React.FC = () => {
   const {
@@ -163,21 +164,31 @@ export const ProfileScreen: React.FC = () => {
 
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-semibold text-on-surface">{t.profile.preferredLang}</label>
-            <div className="grid grid-cols-3 gap-1.5 p-1 bg-surface-container-low rounded-xl">
-              {APP_CONFIG.supportedLanguages.map((opt) => (
-                <button
-                  key={opt.code}
-                  type="button"
-                  onClick={() => setLanguage(opt.code)}
-                  className={`py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                    language === opt.code
-                      ? 'bg-primary text-on-primary'
-                      : 'text-on-surface-variant hover:bg-surface-container'
-                  }`}
-                >
-                  {opt.nativeLabel}
-                </button>
-              ))}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-surface-container-low rounded-xl">
+              {APP_CONFIG.supportedLanguages.map((opt) => {
+                const active = language === opt.code;
+                return (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    onClick={() => setLanguage(opt.code)}
+                    className={`py-2 px-2 rounded-lg text-center transition-colors cursor-pointer flex flex-col items-center justify-center ${
+                      active
+                        ? 'bg-primary text-on-primary shadow-xs'
+                        : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
+                    }`}
+                  >
+                    <span className="text-xs font-semibold leading-tight">{opt.nativeLabel}</span>
+                    <span
+                      className={`text-[10px] leading-tight mt-0.5 ${
+                        active ? 'text-on-primary/80' : 'text-on-surface-variant/80'
+                      }`}
+                    >
+                      {opt.label}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -298,7 +309,7 @@ export const ProfileScreen: React.FC = () => {
                       <div className="flex flex-col gap-0.5">
                         <span className="text-xs font-semibold text-primary">{bm.category}</span>
                         <span className="text-sm font-semibold text-on-surface">
-                          {fullScheme ? fullScheme.name[language] : bm.schemeName}
+                          {fullScheme ? pickLocalized(fullScheme.name, language) : bm.schemeName}
                         </span>
                       </div>
                       <button

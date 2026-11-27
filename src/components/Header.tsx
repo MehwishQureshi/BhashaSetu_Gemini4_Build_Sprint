@@ -7,12 +7,15 @@
  * Dependencies: lucide-react, src/context/AppContext.tsx, src/config/appConfig.ts.
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  Check,
   CheckCircle2,
+  ChevronDown,
   Contrast,
   FileSearch,
   FolderOpen,
+  Globe,
   Home,
   Landmark,
   Menu,
@@ -46,6 +49,32 @@ export const Header: React.FC = () => {
   } = useApp();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const langMenuRef = useRef<HTMLDivElement | null>(null);
+
+  const currentLangOption =
+    APP_CONFIG.supportedLanguages.find((opt) => opt.code === language) ||
+    APP_CONFIG.supportedLanguages[0];
+
+  useEffect(() => {
+    if (!langMenuOpen) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(event.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setLangMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [langMenuOpen]);
 
   const navItems: { id: NavSection; label: string; icon: React.ReactNode }[] = [
     { id: 'home', label: t.nav.home, icon: <Home className="w-4 h-4" /> },
@@ -122,29 +151,65 @@ export const Header: React.FC = () => {
 
           {/* Right Controls: Language Switcher + Accessibility + Profile */}
           <div className="flex items-center gap-2 shrink-0">
-            {/* Language Switcher Pill */}
-            <div
-              role="group"
-              aria-label="Language switcher"
-              className="flex items-center bg-surface-container-lowest rounded-full p-0.5 shadow-[0_1px_3px_rgba(15,23,42,0.06)] border border-outline-variant/30"
-            >
-              {APP_CONFIG.supportedLanguages.map((langOpt) => {
-                const active = language === langOpt.code;
-                return (
-                  <button
-                    key={langOpt.code}
-                    type="button"
-                    onClick={() => setLanguage(langOpt.code)}
-                    className={`px-2 sm:px-2.5 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                      active
-                        ? 'bg-primary text-on-primary'
-                        : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
-                    }`}
-                  >
-                    {langOpt.nativeLabel}
-                  </button>
-                );
-              })}
+            {/* 7-Language Dropdown Switcher */}
+            <div ref={langMenuRef} className="relative">
+              <button
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded={langMenuOpen}
+                aria-label={`Select language (${currentLangOption.label})`}
+                onClick={() => setLangMenuOpen((prev) => !prev)}
+                className="flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-full bg-surface-container-lowest hover:bg-surface-container-low shadow-[0_1px_3px_rgba(15,23,42,0.06)] border border-outline-variant/35 text-xs font-semibold text-on-surface transition-colors cursor-pointer"
+              >
+                <Globe className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span className="whitespace-nowrap">{currentLangOption.nativeLabel}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-on-surface-variant transition-transform ${
+                    langMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {langMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label="Supported Indian languages"
+                  className="absolute right-0 mt-2 w-52 rounded-2xl bg-surface-container-lowest border border-outline-variant/35 shadow-xl p-1.5 z-50"
+                >
+                  {APP_CONFIG.supportedLanguages.map((langOpt) => {
+                    const active = language === langOpt.code;
+                    return (
+                      <button
+                        key={langOpt.code}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={active}
+                        onClick={() => {
+                          setLanguage(langOpt.code);
+                          setLangMenuOpen(false);
+                        }}
+                        className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-primary text-on-primary'
+                            : 'text-on-surface hover:bg-surface-container-low'
+                        }`}
+                      >
+                        <span className="flex flex-col leading-tight">
+                          <span className="text-sm font-semibold">{langOpt.nativeLabel}</span>
+                          <span
+                            className={`text-[11px] ${
+                              active ? 'text-on-primary/85' : 'text-on-surface-variant'
+                            }`}
+                          >
+                            {langOpt.label}
+                          </span>
+                        </span>
+                        {active && <Check className="w-4 h-4 shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             {/* Accessibility & Theme Toolbar (A / A+ / Contrast / Dark Mode) */}

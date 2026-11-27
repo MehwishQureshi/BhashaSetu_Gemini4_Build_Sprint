@@ -13,6 +13,7 @@ import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import { z } from 'zod';
 import { SERVER_CONFIG, getGeminiApiKey } from '../config/serverConfig.ts';
 import { logger } from '../utils/logger.ts';
+import { pickLocalized } from '../../i18n/localize.ts';
 import type {
   ChatTurnInput,
   DocumentAnalysisResult,
@@ -129,18 +130,33 @@ function classifyGeminiError(err: unknown): GeminiServiceError {
   );
 }
 
+async function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeoutPromise = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error(`Gemini request deadline exceeded after ${timeoutMs}ms`));
+    }, timeoutMs);
+  });
+  try {
+    return await Promise.race([promise, timeoutPromise]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 async function withRetry<T>(
   operation: string,
   requestId: string | undefined,
-  fn: () => Promise<T>
+  fn: () => Promise<T>,
+  maxRetriesOverride?: number
 ): Promise<{ result: T; retries: number; durationMs: number }> {
   const startedAt = Date.now();
   let lastError: unknown;
-  const maxRetries = SERVER_CONFIG.gemini.maxRetries;
+  const maxRetries = maxRetriesOverride ?? SERVER_CONFIG.gemini.maxRetries;
 
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
-      const result = await fn();
+      const result = await withTimeout(fn(), SERVER_CONFIG.gemini.timeoutMs);
       const durationMs = Date.now() - startedAt;
       logger.info('gemini_call_succeeded', {
         requestId,
@@ -181,6 +197,10 @@ const LANGUAGE_NAME: Record<Language, string> = {
   en: 'English',
   hi: 'Hindi (Devanagari script)',
   kn: 'Kannada (Kannada script)',
+  ta: 'Tamil (Tamil script)',
+  te: 'Telugu (Telugu script)',
+  mr: 'Marathi (Devanagari script)',
+  bn: 'Bengali (Bengali script)',
 };
 
 /**
@@ -235,6 +255,18 @@ function normalizeLanguageCode(value: unknown, fallback: Language = 'en'): Langu
   if (lower === 'kn' || lower.startsWith('kn-') || lower.includes('kannada') || lower.includes('ಕನ್ನಡ')) {
     return 'kn';
   }
+  if (lower === 'ta' || lower.startsWith('ta-') || lower.includes('tamil') || lower.includes('தமிழ்')) {
+    return 'ta';
+  }
+  if (lower === 'te' || lower.startsWith('te-') || lower.includes('telugu') || lower.includes('తెలుగు')) {
+    return 'te';
+  }
+  if (lower === 'mr' || lower.startsWith('mr-') || lower.includes('marathi') || lower.includes('मराठी')) {
+    return 'mr';
+  }
+  if (lower === 'bn' || lower.startsWith('bn-') || lower.includes('bengali') || lower.includes('bangla') || lower.includes('বাংলা')) {
+    return 'bn';
+  }
   if (lower === 'en' || lower.startsWith('en-') || lower.includes('english')) {
     return 'en';
   }
@@ -245,7 +277,10 @@ const ChatOutputSchema = z.object({
   answer: z.preprocess((v) => normalizeStringField(v, 7500, ''), z.string().min(1)),
   matchedSchemeIds: z.preprocess((v) => normalizeStringArrayField(v, 6, 128), z.array(z.string())),
   followUpQuestions: z.preprocess((v) => normalizeStringArrayField(v, 4, 240), z.array(z.string())),
-  languageDetected: z.preprocess((v) => normalizeLanguageCode(v, 'en'), z.enum(['en', 'hi', 'kn'])),
+  languageDetected: z.preprocess(
+    (v) => normalizeLanguageCode(v, 'en'),
+    z.enum(['en', 'hi', 'kn', 'ta', 'te', 'mr', 'bn'])
+  ),
 });
 
 /**
@@ -269,17 +304,18 @@ export async function generateGroundedChatResponse(params: {
 
   const verifiedContext = params.groundedSchemes.map((s) => ({
     id: s.id,
-    name: s.name,
+    name: pickLocalized(s.name, params.language),
+    englishName: s.name.en,
     category: s.category,
     level: s.level,
     state: s.state,
     ministry: s.ministryOrDepartment,
-    shortBenefit: s.shortBenefit[params.language],
-    description: s.description[params.language],
-    benefits: s.benefits.map((b) => b[params.language]),
-    eligibility: s.eligibilityCriteria.map((e) => e[params.language]),
-    requiredDocuments: s.requiredDocuments.map((d) => d[params.language]),
-    applicationSteps: s.applicationSteps.map((a) => a[params.language]),
+    shortBenefit: pickLocalized(s.shortBenefit, params.language),
+    description: pickLocalized(s.description, params.language),
+    benefits: s.benefits.map((b) => pickLocalized(b, params.language)),
+    eligibility: s.eligibilityCriteria.map((e) => pickLocalized(e, params.language)),
+    requiredDocuments: s.requiredDocuments.map((d) => pickLocalized(d, params.language)),
+    applicationSteps: s.applicationSteps.map((a) => pickLocalized(a, params.language)),
     officialApplicationUrl: s.officialApplicationUrl,
     officialSourceUrl: s.officialSourceUrl,
     lastVerifiedDate: s.lastVerifiedDate,
@@ -288,14 +324,14 @@ export async function generateGroundedChatResponse(params: {
   const systemInstruction = [
     'You are BhashaSetu, a respectful, trustworthy multilingual Indian government-services navigator.',
     `The user's preferred UI language is ${LANGUAGE_NAME[params.language]}.`,
-    'You understand English, Hindi (Devanagari & Hinglish), and Kannada (Kannada script & Kanglish).',
+    'You understand English, Hindi (Devanagari & Hinglish), Kannada (Kannada & Kanglish), Tamil (Tamil & Tanglish), Telugu (Telugu & Tenglish), Marathi (Devanagari & Minglish), and Bengali (Bengali & Banglish).',
     'STRICT GROUNDING RULES:',
     '1. Base ALL factual scheme names, benefits, eligibility rules, required documents, and official URLs strictly on the VERIFIED_SCHEMES JSON provided below.',
     '2. NEVER fabricate scheme names, monetary benefit figures, deadlines, helpline numbers, or government URLs.',
     '3. If the user asks about a scheme or detail NOT present in VERIFIED_SCHEMES, state transparently that it is not currently in BhashaSetu’s verified catalog and advise checking india.gov.in or the official state portal.',
     '4. NEVER guarantee official eligibility or approval; always use careful language like "you may be eligible subject to official verification".',
     '5. NEVER ask the user to share Aadhaar numbers, OTPs, passwords, or bank PINs.',
-    '6. Respond in clear, simple, dignified prose in the user’s preferred language (or match the script/language if the user explicitly writes in Hindi or Kannada).',
+    `6. Respond in clear, simple, dignified prose in ${LANGUAGE_NAME[params.language]} (or match the citizen’s native script if they explicitly write in another supported Indian language).`,
     '7. Populate matchedSchemeIds ONLY with exact `id` strings from VERIFIED_SCHEMES that you directly referenced.',
     '8. Provide 2–3 short, helpful followUpQuestions in the same language.',
   ].join('\n');
@@ -340,7 +376,7 @@ export async function generateGroundedChatResponse(params: {
             },
             languageDetected: {
               type: Type.STRING,
-              description: 'Language code of the answer: en, hi, or kn.',
+              description: 'Language code of the answer: en, hi, kn, ta, te, mr, or bn.',
             },
           },
           required: ['answer', 'matchedSchemeIds', 'followUpQuestions', 'languageDetected'],
@@ -481,6 +517,7 @@ export async function analyzeUploadedDocument(params: {
     '4. If dates, eligibility criteria, required documents, or instructions are NOT found in the document, leave the respective array empty and list what was absent in `notFoundInDocument`.',
     '5. Do NOT echo full Aadhaar numbers, bank account numbers, or sensitive personal identifiers in the summary; redact sensitive numbers as XXXX if present.',
     '6. Never claim the document is legally authentic or officially verified.',
+    '7. Keep the summary to 2–4 crisp sentences and keep each bullet concise (under 25 words) for fast readability.',
   ].join('\n');
 
   const inlinePart = {
@@ -494,44 +531,49 @@ export async function analyzeUploadedDocument(params: {
     text: `Analyse this uploaded document ("${params.fileName}") and return the structured breakdown in ${LANGUAGE_NAME[params.language]}.`,
   };
 
-  const { result } = await withRetry('document_analyze', params.requestId, async () => {
-    return ai.models.generateContent({
-      model: SERVER_CONFIG.gemini.modelName,
-      contents: { parts: [inlinePart, textPart] },
-      config: {
-        systemInstruction,
-        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            documentType: { type: Type.STRING, description: 'Short label of document type (e.g., Government Circular, Scheme Notice, Income Certificate).' },
-            summary: { type: Type.STRING, description: 'Concise 2–4 sentence summary of the document.' },
-            importantInformation: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'Key facts explicitly printed in the document (concise bullets, max 20).' },
-            datesAndDeadlines: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'Explicit dates or deadlines mentioned in the document.' },
-            eligibilityRequirements: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'Eligibility criteria explicitly printed in the document.' },
-            requiredDocuments: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'Required documents explicitly listed in the document.' },
-            instructions: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'Explicit instructions printed in the document.' },
-            plainLanguageExplanation: { type: Type.STRING, description: 'AI interpretation explaining what this document means in simple citizen-friendly terms.' },
-            actionableNextSteps: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'AI-suggested practical next steps for the citizen.' },
-            notFoundInDocument: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'Standard fields (e.g., deadline, official portal URL, eligibility criteria) not found in the document.' },
+  const { result } = await withRetry(
+    'document_analyze',
+    params.requestId,
+    async () => {
+      return ai.models.generateContent({
+        model: SERVER_CONFIG.gemini.modelName,
+        contents: { parts: [inlinePart, textPart] },
+        config: {
+          systemInstruction,
+          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              documentType: { type: Type.STRING, description: 'Short label of document type (e.g., Government Circular, Scheme Notice, Income Certificate).' },
+              summary: { type: Type.STRING, description: 'Concise 2–4 sentence summary of the document.' },
+              importantInformation: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'Key facts explicitly printed in the document (concise bullets, max 20).' },
+              datesAndDeadlines: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'Explicit dates or deadlines mentioned in the document.' },
+              eligibilityRequirements: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'Eligibility criteria explicitly printed in the document.' },
+              requiredDocuments: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'Required documents explicitly listed in the document.' },
+              instructions: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'Explicit instructions printed in the document.' },
+              plainLanguageExplanation: { type: Type.STRING, description: 'AI interpretation explaining what this document means in simple citizen-friendly terms.' },
+              actionableNextSteps: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'AI-suggested practical next steps for the citizen.' },
+              notFoundInDocument: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'Standard fields (e.g., deadline, official portal URL, eligibility criteria) not found in the document.' },
+            },
+            required: [
+              'documentType',
+              'summary',
+              'importantInformation',
+              'datesAndDeadlines',
+              'eligibilityRequirements',
+              'requiredDocuments',
+              'instructions',
+              'plainLanguageExplanation',
+              'actionableNextSteps',
+              'notFoundInDocument',
+            ],
           },
-          required: [
-            'documentType',
-            'summary',
-            'importantInformation',
-            'datesAndDeadlines',
-            'eligibilityRequirements',
-            'requiredDocuments',
-            'instructions',
-            'plainLanguageExplanation',
-            'actionableNextSteps',
-            'notFoundInDocument',
-          ],
         },
-      },
-    });
-  });
+      });
+    },
+    1
+  );
 
   const rawText = (result.text ?? '').trim();
   let parsedJson: unknown;
@@ -559,12 +601,16 @@ export async function analyzeUploadedDocument(params: {
     );
   }
 
-  const authenticityNotice =
-    params.language === 'hi'
-      ? 'यह एआई विश्लेषण केवल समझने में सहायता के लिए है। यह दस्तावेज़ की कानूनी प्रामाणिकता या सरकारी सत्यापन की पुष्टि नहीं करता।'
-      : params.language === 'kn'
-        ? 'ಈ AI ವಿಶ್ಲೇಷಣೆಯು ಕೇವಲ ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ. ಇದು ದಾಖಲೆಯ ಕಾನೂನುಬದ್ಧ ಸತ್ಯಾಸತ್ಯತೆಯನ್ನು ದೃಢೀಕರಿಸುವುದಿಲ್ಲ.'
-        : 'This AI analysis is for informational guidance only. BhashaSetu does not legally verify or certify the authenticity of uploaded documents.';
+  const authenticityNotices: Record<Language, string> = {
+    en: 'This AI analysis is for informational guidance only. BhashaSetu does not legally verify or certify the authenticity of uploaded documents.',
+    hi: 'यह एआई विश्लेषण केवल समझने में सहायता के लिए है। यह दस्तावेज़ की कानूनी प्रामाणिकता या सरकारी सत्यापन की पुष्टि नहीं करता।',
+    kn: 'ಈ AI ವಿಶ್ಲೇಷಣೆಯು ಕೇವಲ ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ. ಇದು ದಾಖಲೆಯ ಕಾನೂನುಬದ್ಧ ಸತ್ಯಾಸತ್ಯತೆಯನ್ನು ದೃಢೀಕರಿಸುವುದಿಲ್ಲ.',
+    ta: 'இந்த AI பகுப்பாய்வு தகவல் வழிகாட்டுதலுக்காக மட்டுமே. பதிவேற்றப்பட்ட ஆவணங்களின் சட்டபூர்வ நம்பகத்தன்மையை BhashaSetu சான்றளிக்காது.',
+    te: 'ఈ AI విశ్లేషణ సమాచార మార్గదర్శకత్వం కోసం మాత్రమే. అప్‌లోడ్ చేసిన పత్రాల చట్టపరమైన ప్రామాణికతను BhashaSetu ధృవీకరించదు.',
+    mr: 'हे AI विश्लेषण केवळ माहितीपूर्ण मार्गदर्शनासाठी आहे. BhashaSetu अपलोड केलेल्या कागदपत्रांची कायदेशीर सत्यता प्रमाणित करत नाही.',
+    bn: 'এই AI বিশ্লেষণ শুধুমাত্র তথ্যগত সহায়তার জন্য। BhashaSetu আপলোড করা নথির আইনি সত্যতা যাচাই বা প্রত্যয়ন করে না।',
+  };
+  const authenticityNotice = authenticityNotices[params.language] || authenticityNotices.en;
 
   return {
     fileName: params.fileName,
@@ -661,16 +707,16 @@ export async function explainEligibilityResults(params: {
     incomeBracket: params.input.incomeBracket,
     socialCategories: params.input.socialCategories,
     potentiallyEligible: params.potentiallyEligible.map((r) => ({
-      name: r.scheme.name[lang],
-      benefit: r.scheme.shortBenefit[lang],
+      name: pickLocalized(r.scheme.name, lang),
+      benefit: pickLocalized(r.scheme.shortBenefit, lang),
       officialUrl: r.scheme.officialApplicationUrl,
     })),
     moreInfoRequired: params.moreInfoRequired.map((r) => ({
-      name: r.scheme.name[lang],
+      name: pickLocalized(r.scheme.name, lang),
       missing: r.missingInformation,
     })),
     likelyNotEligible: params.likelyNotEligible.slice(0, 4).map((r) => ({
-      name: r.scheme.name[lang],
+      name: pickLocalized(r.scheme.name, lang),
       reasons: r.unmetCriteria.slice(0, 1),
     })),
   };

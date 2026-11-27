@@ -79,6 +79,8 @@ const app: FirebaseApp = getApps().length > 0 ? getApps()[0] : initializeApp(fir
 export const db: Firestore = getFirestore(app, firebaseConfig.firestoreDatabaseId || '(default)');
 export const auth: Auth = getAuth(app);
 export const storage: FirebaseStorage = getStorage(app);
+storage.maxUploadRetryTime = 3000;
+storage.maxOperationRetryTime = 3000;
 export const googleAuthProvider = new GoogleAuthProvider();
 googleAuthProvider.setCustomParameters({ prompt: 'select_account' });
 

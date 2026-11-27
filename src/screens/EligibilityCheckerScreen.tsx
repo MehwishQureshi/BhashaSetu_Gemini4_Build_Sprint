@@ -25,10 +25,14 @@ import {
   RotateCcw,
   ShieldCheck,
   Sparkles,
+  Volume2,
+  VolumeX,
   XCircle,
 } from 'lucide-react';
 import { APP_CONFIG } from '../config/appConfig.ts';
 import { useApp } from '../context/AppContext.tsx';
+import { useSpeechTools } from '../hooks/useSpeechTools.ts';
+import { pickLocalized } from '../i18n/localize.ts';
 import { apiClient } from '../services/apiClient.ts';
 import type {
   AgeBracket,
@@ -123,6 +127,8 @@ export const EligibilityCheckerScreen: React.FC = () => {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [savedFlag, setSavedFlag] = useState(false);
   const [saving, setSaving] = useState(false);
+
+  const { canSpeak, speakingId, toggleSpeak, stopSpeaking } = useSpeechTools(explanationLang);
 
   useEffect(() => {
     setExplanationLang(language);
@@ -251,10 +257,10 @@ export const EligibilityCheckerScreen: React.FC = () => {
               <span>{scheme.category}</span>
             </div>
             <h3 className="font-display text-base font-semibold text-on-surface leading-snug">
-              {scheme.name[explanationLang]}
+              {pickLocalized(scheme.name, explanationLang)}
             </h3>
             <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-              {scheme.shortBenefit[explanationLang]}
+              {pickLocalized(scheme.shortBenefit, explanationLang)}
             </p>
           </div>
 
@@ -359,11 +365,6 @@ export const EligibilityCheckerScreen: React.FC = () => {
             </div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
               {t.eligibility.pageTitle}
-              {language === 'en' && (
-                <span className="text-primary font-normal text-xl sm:text-2xl block sm:inline">
-                  {' '}• अपनी पात्रता जांचें
-                </span>
-              )}
             </h1>
             <p className="text-sm sm:text-base text-on-surface-variant">
               {t.eligibility.pageSubtitle}
@@ -408,13 +409,13 @@ export const EligibilityCheckerScreen: React.FC = () => {
 
             <div className="flex flex-col gap-1 p-3 rounded-xl bg-primary text-on-primary shadow-sm">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-primary-fixed uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-on-primary/90 uppercase tracking-wider">
                   {t.eligibility.step3Label}
                 </span>
-                <ClipboardCheck className="w-4 h-4 text-primary-fixed" />
+                <ClipboardCheck className="w-4 h-4 text-on-primary/90" />
               </div>
               <span className="text-sm font-bold text-on-primary">{t.eligibility.step3Title}</span>
-              <span className="text-[11px] text-primary-fixed-dim">{t.eligibility.step3Status}</span>
+              <span className="text-[11px] text-on-primary/80">{t.eligibility.step3Status}</span>
             </div>
 
             <div className="flex flex-col gap-1 p-3 rounded-xl bg-surface-container-low">
@@ -742,34 +743,31 @@ export const EligibilityCheckerScreen: React.FC = () => {
               </div>
             </div>
 
-            {/* Vernacular AI Explanation Switcher */}
-            <div className="flex flex-wrap items-center gap-1.5 bg-surface-container-low p-1.5 rounded-xl no-print">
-              <span className="text-xs font-medium text-on-surface-variant px-2">
+            {/* Vernacular AI Explanation Switcher (All 7 Languages) */}
+            <div className="flex flex-col gap-2 bg-surface-container-low p-2.5 rounded-xl no-print">
+              <span className="text-xs font-medium text-on-surface-variant px-1">
                 {t.eligibility.aiSummaryLabel}
               </span>
-              {(
-                [
-                  { code: 'en' as Language, label: 'English' },
-                  { code: 'hi' as Language, label: 'हिंदी व्याख्या' },
-                  { code: 'kn' as Language, label: 'ಕನ್ನಡ ಸಾರಾಂಶ' },
-                ] as const
-              ).map((btn) => (
-                <button
-                  key={btn.code}
-                  type="button"
-                  onClick={() => {
-                    setExplanationLang(btn.code);
-                    void runFullEvaluationWithAi(btn.code);
-                  }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                    explanationLang === btn.code
-                      ? 'bg-surface-container-lowest text-primary shadow-xs'
-                      : 'text-on-surface-variant hover:bg-surface-container-high'
-                  }`}
-                >
-                  {btn.label}
-                </button>
-              ))}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {APP_CONFIG.supportedLanguages.map((langOpt) => (
+                  <button
+                    key={langOpt.code}
+                    type="button"
+                    onClick={() => {
+                      stopSpeaking();
+                      setExplanationLang(langOpt.code);
+                      void runFullEvaluationWithAi(langOpt.code);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                      explanationLang === langOpt.code
+                        ? 'bg-primary text-on-primary shadow-xs'
+                        : 'bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
+                    }`}
+                  >
+                    {langOpt.nativeLabel}
+                  </button>
+                ))}
+              </div>
             </div>
 
             {/* Gemini Plain-Language Explanation Output */}
@@ -780,10 +778,33 @@ export const EligibilityCheckerScreen: React.FC = () => {
             )}
 
             {evaluation?.aiExplanation && (
-              <div className="p-4 rounded-2xl bhashasetu-ai-surface text-sm flex flex-col gap-1.5">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Gemini Plain-Language Summary</span>
+              <div className="p-4 rounded-2xl bhashasetu-ai-surface text-sm flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>{t.eligibility.aiSummaryLabel}</span>
+                  </div>
+                  {canSpeak && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        toggleSpeak('eligibility_ai_summary', evaluation.aiExplanation || '', explanationLang)
+                      }
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest/85 hover:bg-surface-container-lowest text-xs font-semibold text-primary transition-colors cursor-pointer no-print"
+                    >
+                      {speakingId === 'eligibility_ai_summary' ? (
+                        <>
+                          <VolumeX className="w-3.5 h-3.5" />
+                          <span>{t.enhancements.stopListening}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="w-3.5 h-3.5" />
+                          <span>{t.enhancements.listen}</span>
+                        </>
+                      )}
+                    </button>
+                  )}
                 </div>
                 <p className="leading-relaxed">{evaluation.aiExplanation}</p>
               </div>

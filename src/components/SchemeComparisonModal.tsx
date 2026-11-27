@@ -9,6 +9,7 @@
 import React from 'react';
 import { CheckCircle2, ExternalLink, Scale, ShieldCheck, X } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
+import { pickLocalized } from '../i18n/localize.ts';
 import type { GovernmentScheme } from '../types/index.ts';
 
 interface SchemeComparisonModalProps {
@@ -80,7 +81,7 @@ export const SchemeComparisonModal: React.FC<SchemeComparisonModalProps> = ({
                       · {scheme.state}
                     </span>
                     <h3 className="font-display text-base font-bold text-on-surface leading-snug">
-                      {scheme.name[language]}
+                      {pickLocalized(scheme.name, language)}
                     </h3>
                     <span className="text-[11px] text-on-surface-variant">
                       {scheme.ministryOrDepartment}
@@ -102,7 +103,7 @@ export const SchemeComparisonModal: React.FC<SchemeComparisonModalProps> = ({
                     {t.schemes.benefits}
                   </span>
                   <p className="text-xs sm:text-sm text-on-surface font-medium leading-relaxed">
-                    {scheme.shortBenefit[language]}
+                    {pickLocalized(scheme.shortBenefit, language)}
                   </p>
                 </div>
 
@@ -115,7 +116,7 @@ export const SchemeComparisonModal: React.FC<SchemeComparisonModalProps> = ({
                     {scheme.eligibilityCriteria.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-1.5 text-xs text-on-surface-variant">
                         <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                        <span>{item[language]}</span>
+                        <span>{pickLocalized(item, language)}</span>
                       </li>
                     ))}
                   </ul>
@@ -128,7 +129,7 @@ export const SchemeComparisonModal: React.FC<SchemeComparisonModalProps> = ({
                   </span>
                   <ul className="list-disc pl-4 text-xs text-on-surface space-y-1">
                     {scheme.requiredDocuments.map((docItem, idx) => (
-                      <li key={idx}>{docItem[language]}</li>
+                      <li key={idx}>{pickLocalized(docItem, language)}</li>
                     ))}
                   </ul>
                 </div>

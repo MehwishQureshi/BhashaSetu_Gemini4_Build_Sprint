@@ -22,7 +22,7 @@
         },
         "preferredLanguage": {
           "type": "string",
-          "enum": ["en", "hi", "kn"],
+          "enum": ["en", "hi", "kn", "ta", "te", "mr", "bn"],
           "maxLength": 5
         },
         "state": {
@@ -189,7 +189,7 @@
         },
         "language": {
           "type": "string",
-          "enum": ["en", "hi", "kn"],
+          "enum": ["en", "hi", "kn", "ta", "te", "mr", "bn"],
           "maxLength": 5
         },
         "messageCount": {
@@ -235,7 +235,7 @@
         },
         "language": {
           "type": "string",
-          "enum": ["en", "hi", "kn"],
+          "enum": ["en", "hi", "kn", "ta", "te", "mr", "bn"],
           "maxLength": 5
         },
         "matchedSchemeIds": {
@@ -281,7 +281,7 @@
         },
         "language": {
           "type": "string",
-          "enum": ["en", "hi", "kn"],
+          "enum": ["en", "hi", "kn", "ta", "te", "mr", "bn"],
           "maxLength": 5
         },
         "documentType": {
@@ -388,7 +388,7 @@
         },
         "language": {
           "type": "string",
-          "enum": ["en", "hi", "kn"],
+          "enum": ["en", "hi", "kn", "ta", "te", "mr", "bn"],
           "maxLength": 5
         },
         "potentiallyEligibleIds": {

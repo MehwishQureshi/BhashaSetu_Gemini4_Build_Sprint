@@ -23,7 +23,7 @@ import {
   type Timestamp,
   type Unsubscribe,
 } from 'firebase/firestore';
-import { deleteObject, ref, uploadBytes } from 'firebase/storage';
+import { deleteObject, ref, uploadBytesResumable } from 'firebase/storage';
 import type { User } from 'firebase/auth';
 import { APP_CONFIG } from '../config/appConfig.ts';
 import { db, handleFirestoreError, OperationType, storage } from '../firebase/firebaseClient.ts';
@@ -497,18 +497,52 @@ export async function saveDocumentAnalysisRecord(
       const safeName = file.name.replace(/[^\w.\-]+/g, '_').slice(0, 100);
       const objectPath = `users/${uid}/documents/${documentId}/${safeName}`;
       const storageRef = ref(storage, objectPath);
-      await uploadBytes(storageRef, file, {
+      const uploadTask = uploadBytesResumable(storageRef, file, {
         contentType: analysis.mimeType,
         customMetadata: {
           ownerUid: uid,
           documentType: analysis.documentType.slice(0, 80),
         },
       });
+
+      await new Promise<void>((resolve, reject) => {
+        let settled = false;
+        const timer = window.setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            uploadTask.cancel();
+            reject(new Error('Cloud Storage upload timed out'));
+          }
+        }, 2500);
+
+        uploadTask.on(
+          'state_changed',
+          undefined,
+          (err) => {
+            if (!settled) {
+              settled = true;
+              window.clearTimeout(timer);
+              reject(err);
+            }
+          },
+          () => {
+            if (!settled) {
+              settled = true;
+              window.clearTimeout(timer);
+              resolve();
+            }
+          }
+        );
+      });
+
       storagePath = objectPath;
     } catch (storageError) {
-      // If Firebase Storage rules or bucket are not yet activated on the project,
-      // preserve structured analysis metadata securely in Firestore without failing the user workflow.
-      console.warn('Cloud Storage upload skipped:', storageError instanceof Error ? storageError.message : storageError);
+      // If Firebase Storage rules/CORS or bucket are not yet activated on the project,
+      // preserve structured analysis metadata securely in Firestore without blocking the user.
+      console.warn(
+        'Cloud Storage upload skipped:',
+        storageError instanceof Error ? storageError.message : storageError
+      );
     }
   }
 

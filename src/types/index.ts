@@ -7,7 +7,7 @@
  * Security: Never include secret credentials, passwords, or raw auth tokens in shared models.
  */
 
-export type Language = 'en' | 'hi' | 'kn';
+export type Language = 'en' | 'hi' | 'kn' | 'ta' | 'te' | 'mr' | 'bn';
 
 export type NavSection =
   | 'home'
@@ -54,6 +54,10 @@ export interface LocalizedText {
   en: string;
   hi: string;
   kn: string;
+  ta?: string;
+  te?: string;
+  mr?: string;
+  bn?: string;
 }
 
 export interface DeterministicEligibilityRules {

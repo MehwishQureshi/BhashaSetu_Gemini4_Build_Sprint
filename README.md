@@ -4,12 +4,12 @@
 
 ## Core Capabilities
 
-- **Multilingual Support:** Full English, Hindi (Devanagari), and Kannada interface with instant switching, plus natural-language and code-mixed (Hinglish/Kanglish) Gemini understanding.
-- **Verified Scheme Discovery:** Search and filter curated Central, State, and Joint schemes with official `.gov.in` / `.nic.in` application links, source URLs, verification dates, and Firestore bookmarks.
-- **Ask BhashaSetu (Grounded Gemini Assistant):** Server-side Gemini (`gemini-4-hydrogen`) grounded strictly in verified scheme records with conversation history persisted per user in Cloud Firestore.
-- **Document Analyser & My Documents:** Upload PDF, JPG, JPEG, or PNG files (up to 10 MB, validated by MIME type and binary file signature), extract structured breakdowns clearly separating *Explicitly Stated in Document*, *AI Plain-Language Interpretation & Next Steps*, and *Not Found in Document*, plus interactive follow-up Q&A.
-- **Deterministic Eligibility Checker:** Backend rule engine classifies schemes into *Potentially Eligible*, *More Information Required*, and *Likely Not Eligible* with transparent criteria, paired with optional multilingual Gemini summaries and PDF/print export.
-- **Firebase Auth & Privacy:** Supports Google Sign-In, Email/Password, and Anonymous/Guest access, with hardened UID-isolated Firestore rules and zero Aadhaar/OTP collection.
+- **7-Language Multilingual & Voice Support:** Full English, Hindi (`हिन्दी`), Kannada (`ಕನ್ನಡ`), Tamil (`தமிழ்`), Telugu (`తెలుగు`), Marathi (`मराठी`), and Bengali (`বাংলা`) interface with instant dropdown switching, Web Speech voice input and read-aloud (`en-IN`, `hi-IN`, `kn-IN`, `ta-IN`, `te-IN`, `mr-IN`, `bn-IN`), and natural code-mixed Gemini understanding.
+- **Verified Scheme Discovery & Comparison:** Search, filter, bookmark, and compare curated Central and State schemes (including Karnataka, Maharashtra, Tamil Nadu, Uttar Pradesh, West Bengal, and Telangana) with official `.gov.in` / `.nic.in` links, interactive document checklists, and verification dates.
+- **Ask BhashaSetu (Grounded Gemini Assistant):** Server-side Gemini (`gemini-4-hydrogen`) grounded strictly in verified scheme records with per-user Cloud Firestore conversation history.
+- **Document Analyser & My Documents:** Upload PDF, JPG, JPEG, or PNG files (up to 10 MB, validated by MIME type and binary file signature), extract structured breakdowns (*Explicitly Stated in Document*, *AI Plain-Language Interpretation & Next Steps*, and *Not Found in Document*), copy or print/save PDF summaries, listen via read-aloud, and ask follow-up questions.
+- **Deterministic Eligibility Checker:** Backend rule engine classifies schemes into *Potentially Eligible*, *More Information Required*, and *Likely Not Eligible* with transparent criteria, paired with multilingual Gemini plain-language summaries, read-aloud playback, and print/PDF export.
+- **Accessible Themes, PWA & Privacy:** Light/Dark mode, larger text, and high-contrast toggles, installable offline-ready PWA, Firebase Auth (Google, Email/Password, Anonymous/Guest), hardened UID-isolated Firestore rules, and zero Aadhaar/OTP collection.
 
 ## Environment Variables
 

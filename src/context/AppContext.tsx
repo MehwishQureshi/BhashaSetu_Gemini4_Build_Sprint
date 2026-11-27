@@ -33,6 +33,7 @@ import {
   updateUserProfileRecord,
 } from '../services/firestoreRepository.ts';
 import { TRANSLATIONS, type TranslationDictionary } from '../i18n/translations.ts';
+import { isSupportedLanguage } from '../i18n/localize.ts';
 import type {
   BookmarkRecord,
   ChatConversationRecord,
@@ -158,7 +159,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [authError, setAuthError] = useState<string | null>(null);
   const [showAuthModal, setShowAuthModal] = useState<boolean>(false);
 
-  const [language, setLanguageState] = useState<Language>(initialPrefs.language || 'en');
+  const [language, setLanguageState] = useState<Language>(
+    isSupportedLanguage(initialPrefs.language) ? initialPrefs.language : 'en'
+  );
   const [themeMode, setThemeModeState] = useState<'light' | 'dark'>(() => {
     if (initialPrefs.themeMode === 'dark' || initialPrefs.themeMode === 'light') {
       return initialPrefs.themeMode;
@@ -206,7 +209,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         try {
           const profile = await ensureUserProfile(user, language);
           setUserProfile(profile);
-          setLanguageState(profile.preferredLanguage);
+          setLanguageState(
+            isSupportedLanguage(profile.preferredLanguage) ? profile.preferredLanguage : 'en'
+          );
           setLargeTextState(profile.largeText);
           setHighContrastState(profile.highContrast);
         } catch (err) {
@@ -536,7 +541,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     signOutUser,
     language,
     setLanguage,
-    t: TRANSLATIONS[language],
+    t: TRANSLATIONS[language] || TRANSLATIONS.en,
     themeMode,
     setThemeMode,
     toggleThemeMode,

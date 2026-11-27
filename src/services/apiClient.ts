@@ -142,12 +142,29 @@ export const apiClient = {
     formData.append('language', language);
 
     const headers = await getAuthHeaders();
-    const res = await fetch(APP_CONFIG.apiRoutes.documentAnalyze, {
-      method: 'POST',
-      headers,
-      body: formData,
-    });
-    return parseApiResponse<{ analysis: DocumentAnalysisResult }>(res);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 60_000);
+
+    try {
+      const res = await fetch(APP_CONFIG.apiRoutes.documentAnalyze, {
+        method: 'POST',
+        headers,
+        body: formData,
+        signal: controller.signal,
+      });
+      return await parseApiResponse<{ analysis: DocumentAnalysisResult }>(res);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        throw new ApiClientError(
+          'REQUEST_TIMEOUT',
+          'Document analysis took too long to respond. Please try a smaller or clearer PDF/image file.',
+          408
+        );
+      }
+      throw err;
+    } finally {
+      window.clearTimeout(timeoutId);
+    }
   },
 
   async askDocumentFollowUp(params: {

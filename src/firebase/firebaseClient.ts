@@ -12,7 +12,41 @@ import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, type Auth } from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore, type Firestore } from 'firebase/firestore';
 import { getStorage, type FirebaseStorage } from 'firebase/storage';
-import firebaseConfig from '../../firebase-applet-config.json';
+
+interface FirebaseWebConfig {
+  projectId: string;
+  appId: string;
+  apiKey: string;
+  authDomain: string;
+  firestoreDatabaseId?: string;
+  storageBucket?: string;
+  messagingSenderId?: string;
+  measurementId?: string;
+}
+
+// Loads firebase-applet-config.json when present (AI Studio / local setup) without
+// failing external builds where the file is gitignored and VITE_FIREBASE_* env vars are used.
+const localConfigModules = import.meta.glob<{ default: Partial<FirebaseWebConfig> }>(
+  '../../firebase-applet-config.json',
+  { eager: true }
+);
+const localFileConfig: Partial<FirebaseWebConfig> =
+  Object.values(localConfigModules)[0]?.default ?? {};
+
+const firebaseConfig: FirebaseWebConfig = {
+  apiKey: localFileConfig.apiKey || import.meta.env.VITE_FIREBASE_API_KEY || '',
+  authDomain: localFileConfig.authDomain || import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || '',
+  projectId: localFileConfig.projectId || import.meta.env.VITE_FIREBASE_PROJECT_ID || '',
+  storageBucket: localFileConfig.storageBucket || import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || '',
+  messagingSenderId:
+    localFileConfig.messagingSenderId || import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '',
+  appId: localFileConfig.appId || import.meta.env.VITE_FIREBASE_APP_ID || '',
+  firestoreDatabaseId:
+    localFileConfig.firestoreDatabaseId ||
+    import.meta.env.VITE_FIREBASE_FIRESTORE_DATABASE_ID ||
+    '(default)',
+  measurementId: localFileConfig.measurementId || import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || '',
+};
 
 export enum OperationType {
   CREATE = 'create',
@@ -42,7 +76,7 @@ export interface FirestoreErrorInfo {
 
 const app: FirebaseApp = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
 
-export const db: Firestore = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const db: Firestore = getFirestore(app, firebaseConfig.firestoreDatabaseId || '(default)');
 export const auth: Auth = getAuth(app);
 export const storage: FirebaseStorage = getStorage(app);
 export const googleAuthProvider = new GoogleAuthProvider();

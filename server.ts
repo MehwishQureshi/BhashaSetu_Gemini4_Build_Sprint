@@ -10,6 +10,7 @@
  */
 
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import express from 'express';
 import { SERVER_CONFIG } from './src/server/config/serverConfig.ts';
@@ -101,13 +102,17 @@ async function startServer(): Promise<void> {
     });
   });
 
+  const httpServer = http.createServer(app);
   const distDir = path.resolve(process.cwd(), 'dist');
   const isProd = SERVER_CONFIG.isProduction && fs.existsSync(path.join(distDir, 'index.html'));
 
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: { server: httpServer },
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -118,7 +123,7 @@ async function startServer(): Promise<void> {
     });
   }
 
-  app.listen(SERVER_CONFIG.port, '0.0.0.0', () => {
+  httpServer.listen(SERVER_CONFIG.port, '0.0.0.0', () => {
     logger.info('bhashasetu_server_started', {
       port: SERVER_CONFIG.port,
       mode: isProd ? 'production' : 'development',
